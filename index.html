@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<!--
+  星と干支の開運鑑定(公開用ファイル)
+
+  ■ 毎月・毎年の更新場所(このファイルの中で「運営者が変更する設定」を検索してください)
+   1. NOTE_URL … noteの合言葉記事のURL(記事を変えたらここも変更)
+   2. KEYS     … 月ごとの合言葉。2027年12月分まで登録済み。
+                  2028年分は "2028-01":["ローマ字","ひらがな"], の形で書き足す
+   3. YEAR     … 年の運勢の年(2027)。年が変わったら、年の運勢の文章とあわせて更新
+
+  ■ 確認用リンク(公開したURLの最後に付ける)
+   #kyaku … お客さまと同じ表示(鍵がかかった状態)で確認
+   #reset … この端末の「鍵をあけた記録」を消して、解除前に戻す
+   #sakura など(その月の合言葉のローマ字)… 鍵があいた状態で開く(noteの記事に貼るリンク)
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星と干支の開運鑑定</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 夜空の下で受け取る、神秘的で品のある鑑定書
+   IDEA: 金の細い額縁と四方の星。どのページも一枚の「星のカード」
+   PICTURE: 依頼者の画像(恋愛運・金運・仕事運)と、星座と干支の命の円盤
+   COLOUR+TYPE: 深い藍 #0d0f2e と紫の星雲、金 #e8cf8e、本文は淡い白 / 見出し Zen Old Mincho、本文 Zen Kaku Gothic New 18px
+   LAYOUT: 1カラム、下に5つのボタン。各ページは画像→無料鑑定→開運の鍵→有料鑑定 */
+:root{color-scheme:dark;--bg:#120f33;--card:rgb(26 21 64 / .78);--ink:#f1ecfa;--sub:#bfb6dc;--gold:#e8cf8e;--gold2:#c9a35a;--line:rgb(232 207 142 / .45);--violet:#6f5bb8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:18px/1.9 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip;background:var(--bg);
+ background-image:radial-gradient(1.2px 1.2px at 22px 34px,#fffa 50%,transparent),radial-gradient(1px 1px at 120px 80px,#fff8 50%,transparent),radial-gradient(1.4px 1.4px at 170px 150px,#f6e2a8 50%,transparent),radial-gradient(1px 1px at 60px 170px,#fff7 50%,transparent),radial-gradient(ellipse 60% 30% at 20% 12%,#b07a6a22,transparent),radial-gradient(ellipse 80% 50% at 90% 30%,#5a43a044,transparent),radial-gradient(ellipse 90% 60% at 10% 85%,#3f2f8044,transparent),linear-gradient(180deg,#120f33 0%,#110d2e 45%,#0b0922 100%);
+ background-size:210px 210px,210px 210px,210px 210px,210px 210px,100% 100%,100% 100%,100% 100%,100% 100%;background-attachment:fixed}
+h1,h2,h3{font-family:"Zen Old Mincho",serif;line-height:1.35;text-wrap:balance;color:var(--gold)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:56px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px 120px}
+.frame{position:relative;border:1px solid var(--line);border-radius:18px;padding:22px 18px;background:var(--card);margin:18px 0}
+.frame::before{content:"";position:absolute;inset:5px;border:1px solid rgb(232 207 142 / .22);border-radius:14px;pointer-events:none}
+.frame>.st{position:absolute;width:18px;height:18px;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{text-align:center;padding:0;position:relative}
+.banner{display:block;width:100%;height:clamp(230px,40vw,300px)}
+.tbox{margin-top:-14px;position:relative;padding:0 16px 4px}
+.top h1{margin:0;font-size:30px;letter-spacing:.08em;text-shadow:0 0 18px #e3c27a55,0 2px 10px #000a}
+.top p{margin:2px 0 0;font-size:15px;color:var(--sub)}
+.view[hidden]{display:none}
+/* 内容ごとの色 */
+.c-today{--c:#ffd27a}.c-char{--c:#9fc3ff}.c-base{--c:#e8cf8e}.c-year{--c:#c9b8ff}.c-month{--c:#f2a9c4}.c-week{--c:#8fd3c1}.c-cal{--c:#c9b8ff}.c-fam{--c:#b5dd84}.c-money{--c:#f2c14e}.c-love{--c:#f4a7c3}.c-work{--c:#7fd6e0}.c-match{--c:#f4a7c3}
+.frame[class*="c-"]{border-left:4px solid var(--c)}
+.frame[class*="c-"] h3,.frame[class*="c-"] .day{color:var(--c)}
+.frame[class*="c-"] h3 svg{color:var(--c)}
+.lead1{font-weight:700;font-size:19px;color:var(--ink);margin:0 0 8px!important;line-height:1.6}
+.lead1::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--gold));margin-right:8px;vertical-align:middle}
+.paidc{background:linear-gradient(180deg,rgb(48 36 92 / .88),rgb(22 18 56 / .85))}
+.paidc::after{content:"開運の鍵";position:absolute;top:-12px;right:18px;background:var(--gold);color:#1b1640;font-size:13px;font-weight:700;border-radius:999px;padding:1px 12px;line-height:1.7}
+.grp{text-align:center;color:var(--sub);font-size:15px;margin:26px 0 0}
+details.fold summary{list-style:none;cursor:pointer}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary h3{margin-bottom:6px}
+details.fold .more{display:inline-flex;align-items:center;gap:6px;color:var(--c);font-size:15px;border:1px solid var(--c);border-radius:999px;padding:2px 14px;margin-top:2px}
+details.fold .more::after{content:"▼";font-size:10px}
+details.fold[open] .more{display:none}
+details.fold[open] summary{margin-bottom:8px}
+details.fold .close{display:block;margin:6px auto 0;min-height:44px;padding:0 22px;background:none;color:var(--c);border:1px solid var(--c);border-radius:999px;font-size:15px}
+.fl{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:16px;padding:10px;margin:12px 0;min-height:auto;color:var(--ink)}
+.fl svg.cimg{width:104px;height:104px;flex:none;margin:0;border-radius:12px}
+.fl b{display:block;font-family:"Zen Old Mincho",serif;font-size:24px;color:var(--c)}
+.fl span{font-size:15px;color:var(--sub);font-weight:400}
+.fl i{margin-left:auto;font-style:normal;color:var(--c);font-size:22px}
+.back{background:none;color:var(--sub);min-height:44px;padding:0 4px;margin-top:10px;text-decoration:underline}
+
+.lb{display:block;font-weight:700;margin:14px 0 6px;color:var(--gold)}
+.bd{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+select,.ipt{width:100%;min-height:56px;border:1px solid var(--line);border-radius:12px;background:#0f0c2a;padding:0 10px;font-size:18px}
+.bt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.bt button,.rel button{background:#0f0c2a;border:1px solid var(--line);font-size:19px}
+.bt button[aria-pressed=true],.rel button[aria-pressed=true]{background:var(--gold);color:#1b1640;border-color:var(--gold)}
+.rel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rel button{font-size:17px}
+.go{width:100%;margin-top:20px;background:linear-gradient(180deg,#f1dca2,#c9a35a);color:#1b1640;font-size:21px;min-height:64px;font-family:"Zen Old Mincho",serif}
+.go:disabled{background:#2a2752;color:var(--sub)}
+.small{font-size:14px;color:var(--sub)}
+.ttl{text-align:center;font-size:26px;margin:0}
+</style>
+<header class="top">
+<svg class="banner" viewBox="0 0 800 330" preserveAspectRatio="xMidYMid slice" role="img" aria-label="星と干支の開運鑑定">
+<defs>
+ <linearGradient id="bSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0a24"/><stop offset=".45" stop-color="#231a55"/><stop offset=".68" stop-color="#4a336f"/><stop offset=".78" stop-color="#8a5a6a"/><stop offset=".84" stop-color="#3a2a5c"/></linearGradient>
+ <radialGradient id="bSun" cx="50%" cy="74%" r="40%"><stop offset="0" stop-color="#ffd99a" stop-opacity=".85"/><stop offset=".3" stop-color="#e0a070" stop-opacity=".35"/><stop offset="1" stop-color="#e0a070" stop-opacity="0"/></radialGradient>
+ <linearGradient id="bWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2356"/><stop offset="1" stop-color="#0d0b26"/></linearGradient>
+ <linearGradient id="bGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c9"/><stop offset=".5" stop-color="#e3c27a"/><stop offset="1" stop-color="#b8892f"/></linearGradient>
+ <linearGradient id="bFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120f33" stop-opacity="0"/><stop offset="1" stop-color="#120f33"/></linearGradient>
+ <linearGradient id="bMtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2d63"/><stop offset="1" stop-color="#1a1440"/></linearGradient>
+ <radialGradient id="bLotus"><stop offset="0" stop-color="#fff4d6" stop-opacity=".9"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>
+ <filter id="bBl" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="800"><feGaussianBlur stdDeviation="16"/></filter>
+ <filter id="bBl2" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="800"><feGaussianBlur stdDeviation="5"/></filter>
+ <filter id="bGl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="800" height="330" fill="url(#bSky)"/>
+<path d="M120 0 C 260 80, 480 60, 720 160" stroke="#7a5fc0" stroke-width="80" fill="none" opacity=".35" filter="url(#bBl)"/>
+<path d="M120 0 C 260 80, 480 60, 720 160" stroke="#d8c8ff" stroke-width="16" fill="none" opacity=".18" filter="url(#bBl2)"/>
+<circle cx="259" cy="30" r="0.6" fill="#fff" opacity="0.88"/><circle cx="75" cy="117" r="1.6" fill="#fff" opacity="0.37"/><circle cx="347" cy="14" r="0.6" fill="#d9ccff" opacity="0.39"/><circle cx="452" cy="189" r="1.6" fill="#fff" opacity="0.73"/><circle cx="317" cy="195" r="0.6" fill="#fff" opacity="0.54"/><circle cx="115" cy="24" r="1.0" fill="#fff" opacity="0.42"/><circle cx="457" cy="38" r="0.6" fill="#fff" opacity="0.72"/><circle cx="495" cy="99" r="1.6" fill="#d9ccff" opacity="0.86"/><circle cx="372" cy="185" r="1.0" fill="#f6e2a8" opacity="0.51"/><circle cx="144" cy="156" r="0.6" fill="#f6e2a8" opacity="0.69"/><circle cx="700" cy="146" r="1.0" fill="#fff" opacity="0.43"/><circle cx="334" cy="151" r="0.8" fill="#d9ccff" opacity="0.62"/><circle cx="770" cy="16" r="1.6" fill="#f6e2a8" opacity="0.57"/><circle cx="280" cy="99" r="1.2" fill="#fff" opacity="0.90"/><circle cx="756" cy="95" r="0.6" fill="#fff" opacity="0.83"/><circle cx="248" cy="116" r="1.2" fill="#f6e2a8" opacity="0.82"/><circle cx="710" cy="69" r="1.2" fill="#f6e2a8" opacity="0.46"/><circle cx="94" cy="12" r="1.0" fill="#fff" opacity="0.83"/><circle cx="318" cy="183" r="1.2" fill="#fff" opacity="0.46"/><circle cx="321" cy="56" r="0.8" fill="#d9ccff" opacity="0.91"/><circle cx="223" cy="83" r="1.0" fill="#d9ccff" opacity="0.97"/><circle cx="121" cy="35" r="0.8" fill="#fff" opacity="0.36"/><circle cx="665" cy="36" r="1.0" fill="#fff" opacity="0.44"/><circle cx="428" cy="122" r="1.0" fill="#fff" opacity="0.80"/><circle cx="412" cy="124" r="0.6" fill="#d9ccff" opacity="0.93"/><circle cx="624" cy="175" r="1.6" fill="#d9ccff" opacity="0.61"/><circle cx="315" cy="96" r="1.2" fill="#fff" opacity="0.47"/><circle cx="788" cy="88" r="0.6" fill="#f6e2a8" opacity="0.74"/><circle cx="82" cy="113" r="1.6" fill="#fff" opacity="0.97"/><circle cx="491" cy="14" r="0.8" fill="#d9ccff" opacity="0.45"/><circle cx="202" cy="69" r="1.0" fill="#d9ccff" opacity="0.43"/><circle cx="679" cy="199" r="1.2" fill="#d9ccff" opacity="0.66"/><circle cx="69" cy="20" r="1.0" fill="#f6e2a8" opacity="0.66"/><circle cx="554" cy="103" r="0.8" fill="#f6e2a8" opacity="0.45"/><circle cx="435" cy="5" r="1.6" fill="#f6e2a8" opacity="0.99"/><circle cx="691" cy="139" r="1.0" fill="#f6e2a8" opacity="0.94"/><circle cx="285" cy="45" r="1.6" fill="#f6e2a8" opacity="0.76"/><circle cx="491" cy="158" r="0.8" fill="#fff" opacity="0.88"/><circle cx="592" cy="45" r="1.6" fill="#d9ccff" opacity="0.58"/><circle cx="23" cy="6" r="1.0" fill="#d9ccff" opacity="0.52"/><circle cx="554" cy="191" r="1.2" fill="#f6e2a8" opacity="0.97"/><circle cx="292" cy="44" r="0.8" fill="#d9ccff" opacity="0.48"/><circle cx="163" cy="125" r="1.6" fill="#fff" opacity="0.66"/><circle cx="522" cy="160" r="0.6" fill="#fff" opacity="0.94"/><circle cx="626" cy="150" r="1.2" fill="#fff" opacity="0.63"/><circle cx="509" cy="17" r="1.2" fill="#d9ccff" opacity="0.61"/><circle cx="757" cy="145" r="0.8" fill="#fff" opacity="0.37"/><circle cx="473" cy="93" r="0.8" fill="#d9ccff" opacity="0.78"/><circle cx="280" cy="110" r="0.8" fill="#fff" opacity="0.36"/><circle cx="777" cy="130" r="1.6" fill="#fff" opacity="0.63"/><circle cx="697" cy="165" r="0.8" fill="#fff" opacity="0.51"/><circle cx="234" cy="48" r="1.6" fill="#f6e2a8" opacity="0.52"/><circle cx="335" cy="26" r="1.0" fill="#d9ccff" opacity="0.78"/><circle cx="652" cy="103" r="1.6" fill="#fff" opacity="0.70"/><circle cx="419" cy="4" r="1.2" fill="#fff" opacity="0.75"/><circle cx="621" cy="30" r="0.8" fill="#d9ccff" opacity="0.75"/><circle cx="96" cy="12" r="1.6" fill="#d9ccff" opacity="0.86"/><circle cx="85" cy="112" r="0.8" fill="#fff" opacity="0.53"/><circle cx="618" cy="102" r="1.6" fill="#fff" opacity="0.84"/><circle cx="730" cy="89" r="1.6" fill="#fff" opacity="0.80"/><circle cx="362" cy="107" r="1.2" fill="#fff" opacity="0.80"/><circle cx="701" cy="188" r="1.0" fill="#fff" opacity="0.90"/><circle cx="110" cy="24" r="1.2" fill="#f6e2a8" opacity="0.40"/><circle cx="193" cy="15" r="1.0" fill="#fff" opacity="0.93"/><circle cx="124" cy="143" r="1.0" fill="#fff" opacity="0.51"/><circle cx="110" cy="94" r="0.6" fill="#d9ccff" opacity="0.93"/><circle cx="130" cy="134" r="0.8" fill="#fff" opacity="0.81"/><circle cx="795" cy="81" r="1.2" fill="#fff" opacity="0.58"/><circle cx="74" cy="73" r="1.0" fill="#d9ccff" opacity="0.64"/><circle cx="14" cy="66" r="1.6" fill="#f6e2a8" opacity="0.68"/><circle cx="51" cy="197" r="0.8" fill="#fff" opacity="0.40"/><circle cx="218" cy="181" r="0.8" fill="#f6e2a8" opacity="0.84"/><circle cx="656" cy="170" r="1.0" fill="#d9ccff" opacity="0.45"/><circle cx="735" cy="114" r="1.0" fill="#fff" opacity="0.53"/><circle cx="640" cy="37" r="0.6" fill="#f6e2a8" opacity="0.96"/><circle cx="508" cy="160" r="0.6" fill="#fff" opacity="0.39"/><circle cx="690" cy="91" r="1.0" fill="#d9ccff" opacity="0.95"/><circle cx="214" cy="26" r="1.6" fill="#fff" opacity="0.96"/><circle cx="775" cy="52" r="0.8" fill="#fff" opacity="0.96"/><circle cx="503" cy="106" r="0.8" fill="#f6e2a8" opacity="0.64"/><circle cx="538" cy="54" r="0.6" fill="#f6e2a8" opacity="0.37"/><circle cx="15" cy="101" r="0.8" fill="#d9ccff" opacity="0.51"/><circle cx="358" cy="132" r="1.2" fill="#d9ccff" opacity="0.70"/><circle cx="711" cy="194" r="1.0" fill="#fff" opacity="0.99"/><circle cx="274" cy="166" r="0.8" fill="#d9ccff" opacity="0.99"/><circle cx="786" cy="167" r="0.6" fill="#fff" opacity="0.76"/><circle cx="704" cy="86" r="0.6" fill="#fff" opacity="0.78"/><circle cx="305" cy="101" r="1.0" fill="#fff" opacity="0.80"/><circle cx="36" cy="37" r="1.0" fill="#d9ccff" opacity="0.35"/><circle cx="291" cy="66" r="1.6" fill="#f6e2a8" opacity="0.51"/><circle cx="773" cy="62" r="1.0" fill="#fff" opacity="0.35"/><circle cx="305" cy="95" r="1.6" fill="#fff" opacity="0.51"/><circle cx="621" cy="18" r="0.6" fill="#fff" opacity="0.61"/><circle cx="33" cy="4" r="1.0" fill="#fff" opacity="0.40"/><circle cx="766" cy="171" r="0.8" fill="#d9ccff" opacity="0.85"/><circle cx="577" cy="99" r="1.0" fill="#fff" opacity="0.38"/><circle cx="668" cy="178" r="1.2" fill="#fff" opacity="0.94"/><circle cx="602" cy="114" r="0.6" fill="#fff" opacity="0.41"/><circle cx="33" cy="127" r="0.6" fill="#d9ccff" opacity="0.89"/><circle cx="447" cy="126" r="1.6" fill="#fff" opacity="0.67"/><circle cx="3" cy="160" r="1.6" fill="#fff" opacity="0.78"/><circle cx="53" cy="147" r="1.0" fill="#fff" opacity="0.90"/><circle cx="188" cy="151" r="0.8" fill="#d9ccff" opacity="0.67"/><circle cx="306" cy="96" r="1.0" fill="#fff" opacity="0.75"/><circle cx="514" cy="15" r="0.8" fill="#f6e2a8" opacity="0.52"/><circle cx="595" cy="61" r="1.6" fill="#fff" opacity="0.36"/><circle cx="49" cy="54" r="0.6" fill="#fff" opacity="0.79"/><circle cx="233" cy="103" r="1.2" fill="#d9ccff" opacity="0.65"/><circle cx="95" cy="179" r="0.8" fill="#f6e2a8" opacity="0.99"/><circle cx="749" cy="4" r="1.2" fill="#fff" opacity="0.88"/><circle cx="774" cy="90" r="1.0" fill="#d9ccff" opacity="0.49"/><circle cx="756" cy="42" r="1.6" fill="#fff" opacity="0.44"/><circle cx="419" cy="191" r="0.8" fill="#f6e2a8" opacity="0.93"/><circle cx="563" cy="46" r="1.2" fill="#d9ccff" opacity="0.37"/><circle cx="3" cy="98" r="1.2" fill="#d9ccff" opacity="0.55"/><circle cx="113" cy="69" r="1.0" fill="#fff" opacity="0.90"/><circle cx="1" cy="150" r="1.2" fill="#fff" opacity="0.96"/><circle cx="157" cy="2" r="1.0" fill="#f6e2a8" opacity="0.59"/><circle cx="314" cy="200" r="1.6" fill="#fff" opacity="0.58"/><circle cx="342" cy="55" r="0.6" fill="#f6e2a8" opacity="0.42"/>
+<circle cx="400" cy="244" r="210" fill="url(#bSun)"/>
+<path d="M210 46a28 28 0 1 0 26 43a23 23 0 1 1-26-43z" fill="#f6e7c2" filter="url(#bGl)"/>
+<circle cx="400" cy="74" r="50" fill="none" stroke="#e3c27a" stroke-width=".8" stroke-dasharray="1.5 5" opacity=".7"/>
+<g filter="url(#bGl)"><path d="M400 30 L405 68 L442 74 L405 80 L400 118 L395 80 L358 74 L395 68Z" fill="url(#bGold)"/></g>
+<path d="M440 236 L552 150 Q566 140 580 150 L700 236Z" fill="url(#bMtn)"/>
+<path d="M538 160 L552 150 Q566 140 580 150 L594 160 L583 165 L571 157 L561 167 L551 159Z" fill="#cfc4e6" opacity=".55"/>
+<path d="M0 236 L50 210 L110 222 L170 198 L240 220 L300 206 L360 236Z" fill="#241c4a"/>
+<path d="M600 236 L660 214 L720 224 L800 204 V236Z" fill="#241c4a"/>
+<g fill="#d9ccf0" opacity=".28" filter="url(#bBl)"><ellipse cx="200" cy="236" rx="220" ry="18"/><ellipse cx="620" cy="232" rx="220" ry="16"/></g>
+<rect x="0" y="236" width="800" height="94" fill="url(#bWater)"/>
+<path d="M385 236 L415 236 L450 330 L350 330Z" fill="#f2c98a" opacity=".22" filter="url(#bBl2)"/>
+<g stroke="#f2d39a" stroke-width="1.5" opacity=".45"><line x1="360" y1="250" x2="440" y2="250"/><line x1="340" y1="266" x2="460" y2="266"/><line x1="320" y1="284" x2="480" y2="284"/></g>
+<g fill="#160f2e">
+ <path d="M352 178 Q400 170 448 178 L450 186 Q400 179 350 186Z"/><rect x="360" y="194" width="80" height="6"/>
+ <rect x="368" y="184" width="8" height="54"/><rect x="424" y="184" width="8" height="54"/>
+</g>
+<g opacity=".35" transform="translate(0 474) scale(1 -1)" fill="#160f2e"><rect x="368" y="236" width="8" height="40"/><rect x="424" y="236" width="8" height="40"/><path d="M352 290 Q400 284 448 290 L448 294 Q400 288 352 294Z"/></g>
+<g transform="translate(232 262)" filter="url(#bGl)" opacity=".85"><path d="M0 0 L-12 -40 L-5 -54 L3 -40 Z" fill="#cbb8f0"/><path d="M10 2 L4 -30 L11 -42 L18 -30 Z" fill="#a993dc"/><path d="M-20 4 L-25 -20 L-20 -28 L-14 -20Z" fill="#b6a2e6"/></g>
+<g transform="translate(560 18) scale(.95)">
+ <path d="M140 -10 Q70 18 -6 78" fill="none" stroke="#120c26" stroke-width="5" stroke-linecap="round"/>
+ <path d="M70 26 Q60 40 40 52" fill="none" stroke="#120c26" stroke-width="3"/>
+ <g fill="#f3e3c4" opacity=".9" filter="url(#bGl)"><circle cx="70" cy="28" r="4.5"/><circle cx="40" cy="52" r="4"/><circle cx="95" cy="12" r="3.5"/><circle cx="20" cy="66" r="3.5"/><circle cx="55" cy="16" r="3"/><circle cx="110" cy="4" r="3"/></g>
+</g>
+<circle cx="400" cy="298" r="46" fill="url(#bLotus)" opacity=".6"/>
+<g transform="translate(400 300) scale(.85)" filter="url(#bGl)" opacity=".95">
+ <path d="M0 0 Q-12 -26 0 -44 Q12 -26 0 0Z" fill="#fff6e0"/>
+ <path d="M0 0 Q-30 -18 -26 -38 Q-8 -28 0 0Z" fill="#f2dfbf"/><path d="M0 0 Q30 -18 26 -38 Q8 -28 0 0Z" fill="#f2dfbf"/>
+ <path d="M0 0 Q-44 -6 -46 -22 Q-20 -18 0 0Z" fill="#d9c09a"/><path d="M0 0 Q44 -6 46 -22 Q20 -18 0 0Z" fill="#d9c09a"/>
+</g>
+<rect x="0" y="240" width="800" height="90" fill="url(#bFade)"/>
+</svg>
+<div class="tbox"><h1>星と干支の開運鑑定</h1><p>12星座 × 血液型 × 干支 の576通り</p></div>
+</header>
+<main class="wrap">
+<style>.ob{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px dashed var(--gold);border-radius:12px;padding:8px 12px;margin-top:10px;font-size:14px;color:var(--gold)}.ob[hidden]{display:none}.ob span{flex:1}.ob button{min-height:40px;padding:0 12px;background:#2a2563;color:var(--gold);border:1px solid var(--gold);font-size:14px}</style>
+<div class="ob" id="resetBar" hidden><span>鍵をかけ直しました。解除前の状態に戻っています。</span></div>
+<div class="ob" id="guestBar" hidden><span>お客さまの表示で確認中です(鍵は開いていない状態)</span></div>
+<div class="ob" id="ownerBar" hidden><span id="ownerMsg"></span><button id="ownerBtn"></button></div>
+
+<!-- ホーム -->
+<section class="view" id="v-home">
+  <div class="frame" id="form">
+    <h2 class="ttl">あなたのことを教えてください</h2>
+    <p class="small" style="text-align:center;margin:4px 0 0">生年月日と血液型を入れて「鑑定する」を押すと、結果が表示されます。</p>
+    <span class="lb" id="bdl">生年月日</span>
+    <div class="bd" role="group" aria-labelledby="bdl"><select id="by" aria-label="生まれた年"></select><select id="bm" aria-label="生まれた月"></select><select id="bdd" aria-label="生まれた日"></select></div>
+    <span class="lb" id="btl">血液型</span>
+    <div class="bt" role="group" aria-labelledby="btl" id="bt"></div>
+    <label class="lb" for="nm">お名前(なくても大丈夫です)</label>
+    <input class="ipt" id="nm" maxlength="12" placeholder="例:はなこ">
+    <button class="go" id="go" disabled>鑑定する</button>
+    <p class="small" style="margin:10px 0 0">入力した内容はこの端末にだけ残り、次回から自動で表示されます。</p>
+  </div>
+  <div class="frame sec c-fam" id="famReg"><details class="fold"><summary>
+    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M12.5 20a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>ご家族の登録</h3><p class="lead1" id="sFamReg"></p><span class="more">家族を登録・編集する</span></summary>
+    <p class="small" style="margin:0">登録すると「結果」で家族の運勢が、「相性」でふたりの相性が見られます(6人まで)。</p>
+    <div id="famRegList"></div>
+      <div class="addf" style="border:0;margin-top:0">
+        <span class="lb" id="frl">続柄</span>
+        <div class="rel6" role="group" aria-labelledby="frl" id="frel"></div>
+        <label class="lb" for="fnm">お名前(なくても大丈夫です)</label>
+        <input class="ipt" id="fnm" maxlength="10" placeholder="例:ゆうこ">
+        <span class="lb" id="fbl">生年月日</span>
+        <div class="bd" role="group" aria-labelledby="fbl"><select id="fy" aria-label="家族の生まれた年"></select><select id="fmn" aria-label="家族の生まれた月"></select><select id="fd" aria-label="家族の生まれた日"></select></div>
+        <span class="lb" id="fbtl">血液型</span>
+        <div class="bt" role="group" aria-labelledby="fbtl" id="fbt"></div>
+        <button class="go" id="fgo" disabled>家族を登録する</button>
+      </div>
+    <button class="close" data-close>とじる ▲</button></details></div>
+
+<style>
+.hero{text-align:center}
+.hero .who{font-size:16px;color:var(--sub);margin:4px 0 0}
+.wheel{width:min(320px,80vw);aspect-ratio:1;margin:14px auto 0;display:block}
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.chips span{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:0 14px;font-weight:700;font-size:16px}
+.sec h3{font-size:23px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.sec h3 svg{width:26px;height:26px;flex:none}
+.sec p{margin:0 0 12px}
+.luck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.luck div{border:1px solid rgb(232 207 142 / .3);border-radius:12px;padding:8px 12px;font-size:15px;color:var(--sub)}
+.luck b{display:block;font-size:20px;color:var(--gold);font-family:"Zen Old Mincho",serif}
+.peak{border-left:3px solid var(--gold);padding:6px 12px;font-weight:700;color:var(--gold)}
+.redo{display:block;margin:10px auto 0;background:none;color:var(--sub);text-decoration:underline;min-height:48px}
+</style>
+  <div id="home-res" hidden>
+    <div class="frame hero"><h2 class="ttl" id="rTitle"></h2><p class="who" id="rWho"></p><details class="fold wh" style="--c:#e8cf8e"><summary><span class="more">星座と干支の円盤を見る</span></summary><svg class="wheel" id="wheel" viewBox="0 0 320 320" role="img" aria-label="あなたの星座と干支の位置"></svg><button class="close" data-close>とじる ▲</button></details><div class="chips" id="chips"></div><div class="jump"><a href="#todaySec" data-jump="todaySec">今日の開運</a><a href="#calSec" data-jump="calSec">開運カレンダー</a><a href="#famSec" data-jump="famSec">家族の運勢</a></div></div>
+<style>
+.today .date{text-align:center;color:var(--sub);font-size:15px;margin:-4px 0 8px}
+.stars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 12px}
+.stars div{border:1px solid rgb(232 207 142 / .3);border-radius:12px;padding:6px 12px;font-size:15px;color:var(--sub)}
+.stars b{display:block;color:var(--gold);font-size:20px;letter-spacing:2px}
+.stars .big{grid-column:1/-1;text-align:center}
+.stars .big b{font-size:30px}
+.omk{text-align:center;margin:6px 0 12px}
+.omk button{background:linear-gradient(180deg,#f1dca2,#c9a35a);color:#1b1640;font-family:"Zen Old Mincho",serif;font-size:20px;padding:0 26px;min-height:60px}
+.slip{display:inline-block;border:1px solid var(--gold);border-radius:6px;padding:14px 18px;background:#14123a;animation:drop .6s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.95)}}
+.slip .rk{font-family:"Zen Old Mincho",serif;font-size:40px;color:var(--gold);line-height:1.2;writing-mode:horizontal-tb}
+.slip p{margin:6px 0 0;text-align:left}
+.honzon{border-left:3px solid var(--gold);padding:6px 12px;margin:10px 0}
+.honzon b{color:var(--gold);font-family:"Zen Old Mincho",serif}
+.stamp{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:8px 0}
+.stamp span{aspect-ratio:1;border-radius:50%;border:1px solid rgb(232 207 142 / .3);display:grid;place-items:center;font-size:11px;color:var(--sub)}
+.stamp span.on{background:radial-gradient(circle,#fff1c4,#c9a35a);color:#1b1640;border-color:var(--gold);font-weight:700}
+.tmr{border:1px dashed var(--gold);border-radius:12px;padding:10px 14px;margin-top:12px;color:var(--gold)}
+</style>
+    <div class="frame sec today c-today" id="todaySec"><h3 style="justify-content:center"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>今日の開運</h3><p class="date" id="tDate"></p><div id="tBody"></div></div>
+    <div id="lock-home"></div>
+    <div id="paid-home" hidden>
+      <div class="frame sec c-month paidc"><details class="fold"><summary><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span id="mTitle"></span></h3><p class="lead1" id="sMonth"></p><span class="more">くわしく見る</span></summary><div id="rMonth"></div><button class="close" data-close>とじる ▲</button></details></div>
+      <div class="frame sec c-week paidc"><details class="fold"><summary><h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="wTitle"></span></h3><p class="lead1" id="sWeek"></p><span class="more">くわしく見る</span></summary><ol class="acts" id="rActs"></ol><div class="luck" id="rWluck"></div><p id="rWend" style="margin:0"></p><button class="close" data-close>とじる ▲</button></details></div>
+    </div>
+
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0}
+.cal .h{text-align:center;font-size:13px;color:var(--sub)}
+.cal .h:first-child{color:#f0a3a3}.cal .h:last-child{color:#a9c4f0}
+.cal .d{min-height:62px;border:1px solid rgb(232 207 142 / .18);border-radius:8px;padding:2px 3px;font-size:15px;line-height:1.3;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px}
+.cal .d.e{border:0}
+.cal .d.today{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.cal .d.past{opacity:.45}
+.cal .m,.legend .m{font-style:normal}
+.cal .m{font-size:11px;border-radius:4px;padding:0 3px;white-space:nowrap}
+.m.tora{background:#e8cf8e;color:#1b1640}.m.mi{background:#c9b8ff;color:#1b1640}.m.tsu{background:#f2a9c4;color:#1b1640}.m.kin{background:#8fd3c1;color:#1b1640}
+.m.you{color:var(--gold);font-size:16px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--sub);margin:6px 0 10px}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend .m{font-size:12px;border-radius:4px;padding:0 4px}
+.note{font-size:14px;color:var(--sub);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0 0}
+.pick{list-style:none;padding:0;margin:8px 0 0}
+.pick li{border-left:3px solid var(--gold);padding:4px 12px;margin:8px 0}
+.pick b{color:var(--gold);font-family:"Zen Old Mincho",serif;font-size:19px}
+.fm{border:1px solid rgb(232 207 142 / .3);border-radius:14px;padding:12px 14px;margin:10px 0;position:relative}
+.fm h4{margin:0;font-family:"Zen Old Mincho",serif;color:var(--gold);font-size:20px;padding-right:60px}
+.fm .who{font-size:14px;color:var(--sub);margin:0 0 6px}
+.fm p{margin:4px 0}
+.fm .del{position:absolute;top:8px;right:8px;min-height:36px;padding:0 10px;background:none;border:1px solid var(--line);color:var(--sub);font-size:13px}
+.fm .lk{font-size:14px;color:var(--gold);margin-top:6px}
+.fr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;border:1px solid rgb(232 207 142 / .3);border-radius:12px;padding:8px 12px;margin:8px 0}.fr b{color:var(--gold);font-family:"Zen Old Mincho",serif;font-size:18px;white-space:nowrap}.fr span{order:3;flex-basis:100%;font-size:15px;color:var(--sub)}.fr b{flex:1}.fr button{min-height:40px;padding:0 12px;background:none;border:1px solid var(--line);color:var(--sub);font-size:14px}
+.famPick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.famPick button{min-height:48px;padding:0 14px;background:#0b0c26;border:1px solid var(--gold);color:var(--gold);font-size:16px}.famPick button[aria-pressed=true]{background:var(--gold);color:#1b1640}
+.addf{border-top:1px dashed var(--line);margin-top:12px;padding-top:4px}
+.rel6{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rel6 button{background:#0b0c26;border:1px solid var(--line);font-size:16px;min-height:48px}
+.rel6 button[aria-pressed=true]{background:var(--gold);color:#1b1640}
+.jump{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 0}
+.jump a{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 14px;text-decoration:none;font-size:15px}
+</style>
+    <div class="frame sec c-cal" id="calSec"><details class="fold"><summary><h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 13l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 15.3l2-.3z" fill="currentColor"/></svg><span id="calTitle"></span></h3><p class="lead1" id="sCal"></p><span class="more">カレンダーを見る</span></summary>
+      <div class="legend" id="calLegend"></div>
+      <div class="cal" id="cal"></div>
+      <div id="calMore"></div>
+    <button class="close" data-close>とじる ▲</button></details></div>
+    <div class="frame sec c-fam" id="famSec"><details class="fold"><summary><h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M12.5 20a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>家族の運勢</h3><p class="lead1" id="sFam"></p><span class="more">家族の運勢を見る</span></summary>
+      
+      <div id="famList"></div>
+    <button class="close" data-close>とじる ▲</button></details></div>
+    <p class="grp">あなたの基本の鑑定(押すと開きます)</p>
+    <div class="frame sec c-char"><details class="fold"><summary><h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>基本性格</h3><p class="lead1" id="sChar"></p><span class="more">くわしく読む</span></summary><div id="rChar"></div><button class="close" data-close>とじる ▲</button></details></div>
+    <div class="frame sec c-base"><details class="fold"><summary><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>基本運勢</h3><p class="lead1" id="sBase"></p><span class="more">くわしく読む</span></summary><div id="rBase"></div><button class="close" data-close>とじる ▲</button></details></div>
+    <div class="frame sec c-year"><details class="fold"><summary><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 13A7 7 0 0 1 15 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span id="yTitle"></span></h3><p class="lead1" id="sYear"></p><span class="more">くわしく読む</span></summary><div id="rYear"></div><button class="close" data-close>とじる ▲</button></details></div>
+    <button class="redo" id="redo">生年月日・血液型を入れ直す</button>
+  </div>
+</section>
+
+<style>
+.need{text-align:center}
+.need p{margin:6px 0 14px}
+.cimg{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:18px;border:1px solid var(--line);margin-top:16px;box-shadow:0 10px 40px #0008}
+.score{text-align:center}
+.score .n{font-family:"Zen Old Mincho",serif;font-size:72px;line-height:1;color:var(--gold);text-shadow:0 0 24px #e8cf8e66}
+.score .n small{font-size:26px}
+.score .t{font-family:"Zen Old Mincho",serif;font-size:22px;color:var(--gold);margin:8px 0 0}
+.pair{width:min(300px,78vw);height:110px;display:block;margin:0 auto}
+.event .day{font-family:"Zen Old Mincho",serif;font-size:30px;color:var(--gold);line-height:1.2}
+.acts{list-style:none;padding:0;margin:0;counter-reset:a}
+.acts li{counter-increment:a;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgb(232 207 142 / .2)}
+.acts li::before{content:counter(a);flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:"Zen Old Mincho",serif}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:0 12px;font-size:14px;margin-bottom:8px}
+</style>
+<!-- 相性 -->
+<section class="view" id="v-match" hidden>
+  <div class="frame need" data-need hidden><h2 class="ttl">まずはホームで鑑定を</h2><p>あなたの生年月日と血液型を入れると、相性を占えます。</p><button class="go" data-goto="home">ホームへ</button></div>
+  <div data-has>
+    <div class="frame">
+      <h2 class="ttl">ふたりの相性</h2>
+      <svg class="pair" viewBox="0 0 300 110" aria-hidden="true"><path d="M60 60 Q150 -10 240 60" fill="none" stroke="#e8cf8e" stroke-width="1.5" stroke-dasharray="3 6"/><g fill="#e8cf8e"><path d="M60 38l5 17 17 5-17 5-5 17-5-17-17-5 17-5z"/><path d="M240 38l5 17 17 5-17 5-5 17-5-17-17-5 17-5z"/><circle cx="150" cy="26" r="3"/></g></svg>
+      <div id="famPickBox" hidden><span class="lb">登録した家族から選ぶ</span><div class="famPick" id="famPick"></div><p class="small" style="margin:0">ほかの方は、下に生年月日と血液型を入れてください。</p></div>
+      <span class="lb" id="pbl">お相手の生年月日</span>
+      <div class="bd" role="group" aria-labelledby="pbl"><select id="py" aria-label="お相手の生まれた年"></select><select id="pm" aria-label="お相手の生まれた月"></select><select id="pd" aria-label="お相手の生まれた日"></select></div>
+      <span class="lb" id="ptl">お相手の血液型</span>
+      <div class="bt" role="group" aria-labelledby="ptl" id="pbt"></div>
+      <span class="lb" id="prl">ふたりの関係</span>
+      <div class="rel" role="group" aria-labelledby="prl" id="prel"></div>
+      <button class="go" id="pgo" disabled>相性を占う</button>
+    </div>
+    <div id="mres" hidden>
+      <div class="frame score"><div class="n" id="mScore"></div><p class="t" id="mTier"></p><p class="small" id="mWho" style="margin:6px 0 0"></p></div>
+      <div class="frame sec c-match"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>ふたりの関係</h3><div id="mText"></div></div>
+      <div id="lock-match"></div>
+      <div id="paid-match" hidden><div class="frame sec c-match paidc"><h3>ふたりの開運アクション</h3><div id="mPaid"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 金運・恋愛運・仕事運 -->
+<section class="view" id="v-fortune" hidden>
+  <h2 class="ttl" style="margin-top:18px">見たい運勢を選んでください</h2>
+  <div id="flist"></div>
+</section>
+<section class="view" id="v-money" hidden></section>
+<section class="view" id="v-love" hidden></section>
+<section class="view" id="v-work" hidden></section>
+</main>
+
+<style>
+.lock{border-color:var(--gold)}
+.lock h3{justify-content:center;text-align:center;font-size:23px}
+.lock .lead{text-align:center;color:var(--sub);font-size:15px;margin:0 0 12px}
+.tz{border:1px solid rgb(232 207 142 / .3);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.tz b{display:block;font-family:"Zen Old Mincho",serif;color:var(--gold);font-size:19px}
+.blur{filter:blur(6px);user-select:none;color:var(--sub);margin:4px 0 0}
+.buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;background:linear-gradient(180deg,#f1dca2,#c9a35a);color:#1b1640;font-weight:700;font-size:20px;border-radius:12px;text-decoration:none;text-align:center;padding:8px;font-family:"Zen Old Mincho",serif;margin-top:6px}
+.code{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.code p{margin:0 0 8px;font-size:16px}
+.crow{display:flex;gap:8px}
+.crow input{flex:1}
+.crow button{background:#2a2563;color:var(--gold);border:1px solid var(--gold);padding:0 18px}
+.cmsg{font-weight:700;color:var(--gold);margin:8px 0 0;font-size:16px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgb(12 10 34 / .96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+nav .in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav button{background:none;border-radius:0;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--sub);font-size:15px;padding:6px 0 8px;white-space:nowrap}
+nav svg{width:28px;height:28px}
+nav button[aria-current=page]{color:var(--gold)}
+nav button[aria-current=page]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:2px}
+</style>
+<nav aria-label="メニュー"><div class="in">
+  <button data-goto="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>ホーム</button>
+  <button data-goto="result"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>結果</button>
+  <button data-goto="match"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>相性</button>
+  <button data-goto="fortune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>運勢</button>
+</div></nav>
+
+<script>
+{
+/* ===== 運営者が変更する設定 ===== */
+const NOTE_URL="https://note.com/calm_fairy6976";            // 有料記事のURLに差しかえ
+const KEYS={                                    // 月ごとの合言葉(リンク用ローマ字, 手入力用ひらがな)
+  "2026-12":["sakura","さくら"],"2027-01":["tsubaki","つばき"],"2027-02":["ume","うめ"],"2027-03":["momo","もも"],
+  "2027-04":["fuji","ふじ"],"2027-05":["satsuki","さつき"],"2027-06":["ajisai","あじさい"],"2027-07":["asagao","あさがお"],
+  "2027-08":["himawari","ひまわり"],"2027-09":["kikyou","ききょう"],"2027-10":["kiku","きく"],"2027-11":["momiji","もみじ"],"2027-12":["nanten","なんてん"]
+};
+const YEAR=2027;
+/* ============================== */
+
+const $=id=>document.getElementById(id);
+const st={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const H=s=>{let h=2166136261;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const pick=(a,seed)=>a[H(seed)%a.length];
+const mk=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const STAR='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="currentColor"/></svg>';
+function decorate(root=document){for(const f of root.querySelectorAll(".frame:not([data-dec])")){f.dataset.dec=1;for(const[t,l]of[["-9px","-9px"],["-9px","auto"],["auto","-9px"],["auto","auto"]]){const s=mk("span","st");s.innerHTML=STAR;s.style.top=t==="auto"?"auto":t;s.style.bottom=t==="auto"?"-9px":"auto";s.style.left=l==="auto"?"auto":l;s.style.right=l==="auto"?"-9px":"auto";f.append(s)}}}
+
+const S=[
+["牡羊座",321,"火","思い立ったらすぐに動ける行動力の持ち主です。裏表がなく、まわりを明るく引っぱっていく力があります。","まっすぐな行動力","自分から動いたときに運が開くタイプ。迷ったときこそ一歩ふみ出すと、良い流れがあとからついてきます。","春先に始めたことが、秋に実を結ぶ一年です。長く温めてきた願いに、ようやく手が届きます。","赤"],
+["牡牛座",420,"地","穏やかで我慢強く、一度決めたことをこつこつ続けられる人です。美しいものやおいしいものを味わう感性も豊かです。","ゆるがない粘り強さ","積み重ねがそのまま運になるタイプ。続けてきた習慣が、思わぬところであなたを支えてくれます。","暮らしの土台がぐっと安定する一年です。家や家族にまつわる嬉しい話が舞いこみやすくなります。","若草色"],
+["双子座",521,"風","好奇心が旺盛で、話し上手な人です。どんな相手ともすぐに打ちとけられる軽やかさがあります。","軽やかな好奇心","人との会話から運が運ばれてくるタイプ。何気ないおしゃべりの中に、幸運のヒントがかくれています。","人のご縁が次々につながる一年です。久しぶりの再会が、新しい楽しみの入り口になります。","黄色"],
+["蟹座",622,"水","情が深く、家族や身近な人を何より大切にする人です。人の気持ちの変化に、いち早く気づける優しさがあります。","包みこむ優しさ","大切な人を想うほど守られる運勢です。誰かのためにした小さなことが、めぐりめぐってあなたに返ってきます。","これまでの優しさが報われる一年です。家族からの感謝の言葉が、何よりのご褒美になります。","銀色"],
+["獅子座",723,"火","明るく堂々としていて、自然と人の輪の中心になる人です。面倒見がよく、頼られるほど力を発揮します。","太陽のような明るさ","表に立つほど運が強まるタイプ。遠慮せずに自分らしさを出すことで、追い風が吹きます。","あなたの頑張りに光が当たる一年です。まわりから認められ、自信を取り戻せる場面が増えます。","金色"],
+["乙女座",823,"地","細やかな気配りができ、物事をきちんと整えられる人です。控えめですが、まわりからの信頼はとても厚いです。","細やかな気配り","整えることで運を呼びこむタイプ。身のまわりを片づけるたびに、良い知らせが届きやすくなります。","こつこつ続けた努力が形になる一年です。暮らしのリズムが整い、心にもゆとりが生まれます。","紺色"],
+["天秤座",923,"風","バランス感覚にすぐれ、人と人の間をやわらかくつなげる人です。上品で、美しいものを見分ける目があります。","調和を生むセンス","人とのつながりの中で運が育つタイプ。誰かと力を合わせたとき、ひとりでは届かない幸運をつかめます。","心地よい人間関係に恵まれる一年です。気の合う仲間との時間が、毎日の楽しみを増やしてくれます。","桜色"],
+["蠍座",1024,"水","一途で、心に決めたことはとことんやりぬく人です。口数は少なくても、内に秘めた情熱と見ぬく力があります。","一途な情熱","深く向き合うほど運が強くなるタイプ。ひとつのことに心をそそぐと、大きな実りにつながります。","長年の悩みがすっと軽くなる一年です。心の荷物を下ろして、新しい自分に生まれ変われます。","深い赤"],
+["射手座",1123,"火","おおらかで前向き、新しい世界に飛びこむ勇気がある人です。明るい言葉で、まわりを元気にします。","おおらかな前向きさ","動いた先で運に出会うタイプ。いつもと違う道や場所に、幸運が待っています。","行動の範囲が広がる一年です。旅行やお出かけの先で、心がはずむ出来事に恵まれます。","紫"],
+["山羊座",1222,"地","責任感が強く、目標に向かって着実に進める人です。頼れる存在として、まわりから一目置かれています。","着実な責任感","時間をかけるほど運が大きくなるタイプ。人生の後半になるほど、ますます運気が上がっていきます。","これまでの苦労が報われる一年です。地道に守ってきたものが、確かな安心に変わります。","茶色"],
+["水瓶座",120,"風","自由な発想を持ち、誰にでも分けへだてなく接する人です。ほかの人が思いつかないアイデアが光ります。","自由な発想力","自分らしさを大切にするほど運が開くタイプ。人と違う選択が、幸運への近道になります。","新しい楽しみが見つかる一年です。始めてみた趣味や学びが、生きがいに育っていきます。","水色"],
+["魚座",219,"水","思いやりにあふれ、人の痛みに寄りそえる人です。感受性が豊かで、直感が鋭いところもあります。","あたたかな思いやり","目に見えない力に守られやすいタイプ。直感で「いいな」と感じたものを信じると、良い方向へ導かれます。","守られている安心を感じる一年です。ふとしたひらめきや偶然が、幸運の扉を開いてくれます。","白"]
+];
+const B={
+A:["まじめで気配り上手な性格です。まわりとの和を大切にし、段取りよく物事を進めます。","誠実さ","丁寧に準備したことほど、うまく運ぶ傾向があります。","前から計画していたことが、思いのほか順調に進みます。"],
+B:["マイペースで好奇心旺盛な性格です。好きなことには驚くほどの集中力を見せます。","自由な心","好きなことに夢中になっているとき、運も味方してくれます。","好きなことを通じて、嬉しいご縁が生まれます。"],
+O:["おおらかで面倒見がよく、頼りがいのある性格です。ここぞという場面で力を発揮します。","おおらかさ","人のために動いたとき、大きな運になって返ってきます。","頼られた分だけ、感謝と幸運が戻ってきます。"],
+AB:["冷静さと優しさをあわせ持つ性格です。物事を客観的に見て、上手にバランスを取ります。","しなやかさ","ひらめきを形にしたとき、思いがけない幸運に出会えます。","ふと浮かんだひらめきが、良い結果を連れてきます。"]
+};
+const E=[
+["子","ねずみ","機転がきき、小さなチャンスも見のがさない人","機転","人とのつながりから、暮らしに役立つ良い話が舞いこみます。"],
+["丑","うし","粘り強く、誠実に物事を積み上げていく人","粘り強さ","大きな入れかわりがある年ですが、それは新しい幸せへの準備です。手放したものの代わりに、もっと良いものが入ってきます。"],
+["寅","とら","決断力があり、ここ一番で頼りになる人","決断力","思い切って決めたことが、良い方向へ進んでいきます。"],
+["卯","うさぎ","穏やかで品があり、人に安らぎを与える人","穏やかさ","干支同士の相性がとても良い年です。追い風が吹きやすく、願いが叶いやすい一年になります。"],
+["辰","たつ","大きな夢を描き、まわりを巻きこむ力がある人","夢を描く力","長年の夢に近づくきっかけが、思わぬ形で訪れます。"],
+["巳","へび","思慮深く、直感と知恵にすぐれた人","知恵","じっくり考えて選んだ道が、確かな幸運につながります。"],
+["午","うま","明るく行動的で、まっすぐに進んでいく人","明るさ","干支同士が手を取り合う良い年です。力を貸してくれる人が、自然と集まってきます。"],
+["未","ひつじ","優しく穏やかで、人を思いやれる人","思いやり","自分の干支がめぐってくる特別な年です。注目が集まり、新しい扉が開きます。"],
+["申","さる","器用で頭の回転が速く、楽しいことを見つける名人","器用さ","得意なことが人の役に立ち、喜ばれる場面が増えます。"],
+["酉","とり","几帳面で美意識が高く、細かなところまで行き届く人","美意識","身のまわりを整えるほど、良い知らせが届きます。"],
+["戌","いぬ","義理がたく誠実で、人の信頼を集める人","義理がたさ","大切な人との絆がいっそう深まり、心強い味方が増えます。"],
+["亥","いのしし","まっすぐで情に厚く、一度決めたら突き進む人","まっすぐさ","干支同士の相性が良く、努力がそのまま実を結ぶ一年です。"]
+];
+const CLOSE={
+"火A":"情熱を胸に秘めながら、まわりへの気配りも忘れない頼もしい人です。","火B":"思うままに進む自由さで、まわりに新しい風を運ぶ人です。","火O":"明るさと包容力で、自然と人が集まってくる人です。","火AB":"勢いと冷静さを使い分けられる、頼りになる人です。",
+"地A":"誠実さと粘り強さで、まわりから深く信頼される人です。","地B":"自分のペースを守りながら、確かなものを育てていける人です。","地O":"どっしりとした安心感で、家族や仲間を支える人です。","地AB":"堅実さとひらめきをあわせ持つ、知恵のある人です。",
+"風A":"人づきあい上手で、場の空気をやわらかく整える人です。","風B":"好奇心のままに世界を広げていける、若々しい心の人です。","風O":"誰とでも打ちとけ、人と人の縁を結ぶ人です。","風AB":"センスと知性で、まわりを楽しくさせる人です。",
+"水A":"細やかな優しさで、人の心にそっと寄りそえる人です。","水B":"豊かな感性で、自分らしい幸せを見つけられる人です。","水O":"深い愛情で、大切な人を守りぬく人です。","水AB":"直感と思いやりで、人の気持ちをくみ取れる人です。"
+};
+const ELUCK={"火":"東","地":"南西","風":"西","水":"北"};
+const EVENTS=[
+["家族","家族から、思いがけない嬉しい知らせが届きます。長く心配していたことが良い方向に進んでいると分かり、胸のつかえがすっと下ります。","その日は家族の好物を一品用意してみてください。会話がはずみ、良い知らせがさらに広がります。"],
+["家族","お子さんやお孫さんから、あなたに感謝を伝えたいという連絡が入りそうです。これまでの支えがちゃんと届いていたことが分かります。","届いた言葉は手帳やメモに書き残しておくと、運気のお守りになります。"],
+["臨時収入","忘れていたお金が戻ってきたり、ちょっとした臨時のお金が入ったりする暗示があります。「得をした」と感じる出来事です。","入ったお金の一部で、自分にささやかなご褒美を。巡りがさらに良くなります。"],
+["ご縁","昔の友人から連絡がきて、懐かしい再会につながりそうです。そのつながりが、これからの楽しみを運んでくれます。","気になる人には、あなたから一言声をかけてみてください。ご縁が一気に動きます。"],
+["神様のご加護","神社やお寺にお参りした前後に、ふっと心が軽くなる出来事が起こります。守られていると実感できる、特別なひとときになりそうです。","お参りのときは、お願いごとより先に日ごろの感謝を伝えましょう。"],
+["健康","体の調子がととのい、朝の目覚めが心地よく感じられる日が増えていきます。気持ちにも張りが出て、やりたいことに前向きになれます。","その日は少しだけ遠回りして歩いてみてください。良い流れが体にしみこみます。"],
+["住まい","住まいや暮らしにまつわる悩みが、すっと解決に向かいます。長く気になっていたことが片づき、家の空気が明るくなります。","玄関をきれいにして、花を一輪飾ると幸運が入ってきやすくなります。"],
+["趣味","趣味やお稽古ごとで、まわりから褒められたり認められたりする出来事があります。自信がついて、もっと楽しくなっていきます。","褒められたら「ありがとう」と素直に受け取ってください。次の幸運を呼びこみます。"],
+["お庭・花","育てている草花や家庭菜園に、嬉しい変化が見られそうです。小さな命の成長が、あなたの心を明るく照らします。","咲いた花や実りを写真に残して、誰かに見せてあげましょう。喜びが倍になります。"],
+["贈りもの","心のこもった贈りものや、お裾分けをいただく暗示があります。あなたの人柄が愛されている証です。","いただいたら、手書きのひとことを添えてお返しを。ご縁がさらに深まります。"],
+["願いごと","前から「いつかは」と思っていたことが、思いがけず叶うきっかけがやってきます。チャンスはさりげない形で訪れます。","その日は「やってみよう」と口に出してみてください。言葉が運を動かします。"],
+["人間関係","気になっていた人間関係のもやもやが、自然と晴れていきます。相手の本当の気持ちが分かり、ほっと安心できそうです。","笑顔であいさつをするだけで、関係がぐっと良くなります。"]
+];
+const ACTS=["朝いちばんに窓を開けて、新しい空気を入れる","玄関の靴をそろえ、たたきを水ぶきする","近くの神社に立ちより、日ごろの感謝を伝える","財布の中のレシートを整理する","食卓に季節の果物をひとつ置く","寝る前に「今日も良い一日でした」と口に出す","いつもより少しだけ丁寧にお茶をいれる","台所のふきんを新しいものに替える","家族や友人に、短い感謝のメッセージを送る","お気に入りの服を着て出かける","鏡を磨いて、笑顔を映してみる","花を一輪、部屋に飾る","昔の写真を見返して、懐かしい思い出に浸る","朝日を浴びながら深呼吸を3回する","塩をひとつまみ入れたお風呂にゆっくりつかる","手帳に「叶ったら嬉しいこと」を3つ書く","水回りをピカピカにする","気になっていた引き出しをひとつ片づける","ご先祖さまに手を合わせる","いつもと違う道を通ってお買いものに行く","温かい汁ものを作って、ゆっくり味わう","好きな音楽を一曲、心をこめて聴く","人に会ったら、相手の良いところを一つ褒める","使っていないものをひとつ手放す","寝具のシーツを洗って、お日さまに当てる","はがきや手紙を一通書く","小銭を貯金箱に入れて「ありがとう」と唱える","植物に水をあげながら声をかける","早起きして、朝の時間をひとりで楽しむ","ハンカチにアイロンをかけて持ち歩く"];
+const COLORS=["白","金色","桜色","若草色","水色","藤色","黄色","橙色","えんじ色","銀色","紺色","ベージュ"];
+const DAYS=["月曜日","火曜日","水曜日","木曜日","金曜日","土曜日","日曜日"];
+const FOODS=["お赤飯","焼きいも","お味噌汁","ゆず","黒豆","みかん","卵焼き","お団子","おにぎり","かぼちゃ","はちみつ","緑茶"];
+
+const CAT={
+money:{name:"金運",
+ el:{"火":"思い切りの良さが、お金の流れを呼びこむタイプです。人のために使ったお金が、形を変えて戻ってくる流れがあります。","地":"堅実に守り、育てる力に恵まれたタイプです。こつこつ守ってきたものが、安心という形で実っていきます。","風":"人のご縁からお金の巡りが生まれるタイプです。人づての良い話や、得をする情報が舞いこみやすくなります。","水":"目に見えない力に守られ、必要なときに必要なものが届くタイプです。思いがけない臨時のお金に縁があります。"},
+ bl:{A:"無駄をはぶいて整えるほど、巡りが良くなります。",B:"楽しいことに使ったお金が、次の幸運を連れてきます。",O:"気前の良さが福を呼び、めぐりめぐって返ってきます。",AB:"ひらめきで選んだものが、得につながりやすい運です。"},
+ mo:["財布の中を整えた直後に、ちょっと得をする出来事があります。","家族や身近な人から、思いがけないお裾分けや贈りものが届きます。","忘れていた払い戻しや、戻ってくるお金に縁があります。","買いものの場面で、欲しかったものを良い条件で手に入れられそうです。","人に親切にしたことが、うれしいお礼になって返ってきます。","福引きなど、小さな運だめしに良い流れがあります。","長く使える良いものに出会い、暮らしが豊かになります。","不要なものを手放すと、空いた場所に新しい豊かさが入ってきます。"],
+ lk:["黄色い小物","金色の小銭入れ","みかん","招き猫の置物","長財布","鈴のお守り","白いハンカチ","米びつ"]},
+love:{name:"恋愛運",
+ el:{"火":"まっすぐに愛情を伝えられるタイプです。パートナーとの間に、若いころのようなときめきがよみがえります。新しい出会いを望む方には、趣味の場でのご縁があります。","地":"一度結んだご縁を大切に育てるタイプです。長く連れそった人との信頼がさらに深まり、穏やかな幸せを感じられます。","風":"会話から愛情が深まるタイプです。何気ないおしゃべりが心を近づけ、気の合う人とのご縁が広がります。","水":"思いやりで人を包みこむタイプです。あなたの優しさに気づいてくれる人が現れ、愛されている実感が増えていきます。"},
+ bl:{A:"言葉にして感謝を伝えるほど、愛情運が高まります。",B:"自分らしく笑っているときが、いちばん魅力的に映ります。",O:"相手を包みこむおおらかさが、絆をいっそう強くします。",AB:"ほどよい距離感が、心地よい関係を長続きさせます。"},
+ mo:["大切な人から、照れくさくなるほどうれしい言葉をかけてもらえます。","ふたりで出かけた先で、心に残る素敵な時間を過ごせそうです。","昔のご縁がふたたびつながり、心があたたかくなる出来事があります。","身だしなみを整えた日に、まわりから褒められる場面があります。","家族の中で、あなたを想う気持ちが伝わる出来事が起こります。","趣味や習いごとの場で、気の合う人とのご縁が生まれます。","パートナーとの小さなすれ違いが解け、前より仲良くなれます。","あなたの笑顔に、まわりが救われていると分かる出来事があります。"],
+ lk:["桜色のハンカチ","ローズクォーツ","花の香りのハンドクリーム","真珠のアクセサリー","いちご","ピンクの便せん","手鏡","お花の柄の小物"]},
+work:{name:"仕事運",
+ el:{"火":"先頭に立って物事を動かす力があるタイプです。任された役目で力を発揮し、まわりから頼られる場面が増えます。","地":"地道な努力を積み重ねるタイプです。長く続けてきたことが評価され、確かな手ごたえを感じられます。","風":"人と人をつなぐ調整役が得意なタイプです。あなたの声かけで物事がまとまり、感謝される機会が増えます。","水":"相手の気持ちをくみ取り、きめ細かく動けるタイプです。そのさりげない気配りが、思わぬところで認められます。"},
+ bl:{A:"段取りを整えておくほど、物事がすいすい進みます。",B:"得意なことに集中すると、驚くような成果が出ます。",O:"まとめ役を引き受けると、運気がぐっと上がります。",AB:"新しいやり方を取り入れると、ぐんと楽になります。"},
+ mo:["これまでの頑張りを、目上の人やまわりの人から認めてもらえます。","手こずっていた用事が、思いがけない助けですっと片づきます。","新しいことを任され、やりがいを感じられる出来事があります。","あなたのひと言がきっかけで、話し合いがうまくまとまります。","得意なことを頼まれ、喜んでもらえる場面があります。","段取りを見直すと、時間と心にゆとりが生まれます。","一緒に頑張る仲間との結びつきが強まり、心強く感じられます。","前から学びたかったことを始める、良いきっかけが訪れます。"],
+ lk:["紺色のペン","手帳","腕時計","緑茶","白いシャツ","ハンカチ","観葉植物","カレンダー"],
+ note:"お勤めの方はもちろん、家事や地域のお役目でも同じ流れが訪れます。"}
+};
+const PAIR_ACTS=["ふたりで近くの神社にお参りする","同じ料理を一緒に作って味わう","昔の写真を見ながら思い出話をする","季節の花を見に出かける","手紙やメッセージで感謝を伝え合う","温かい飲みもので一息つく時間を作る","ふたりの「行ってみたい場所」を書き出す","相手の好物をさりげなく用意する","散歩をしながら、ゆっくり話す","お互いの良いところを一つずつ伝え合う"];
+const RELS=[["夫婦・恋人","感謝の言葉をいつもより一回多く伝えると、絆がさらに深まります。"],["家族","一緒に食卓を囲む時間が、ふたりにとっていちばんの開運になります。"],["友人","季節の行事に誘い合うと、ご縁がもっと長く続きます。"],["職場・ご近所","相手の得意なことを素直に頼ると、物事がうまく回ります。"]];
+
+function signOf(m,d){const v=m*100+d;let idx=9;for(const[s,k]of[[120,10],[219,11],[321,0],[420,1],[521,2],[622,3],[723,4],[823,5],[923,6],[1024,7],[1123,8],[1222,9]])if(v>=s)idx=k;return idx}
+const etoOf=y=>((y-2020)%12+12)%12;
+const ym=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+function weekStart(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7);return x}
+const md=d=>`${d.getMonth()+1}月${d.getDate()}日`;
+function luckyDay(seed){const n=new Date(),dim=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();return Math.max(n.getDate(),1+H(seed)%dim)}
+
+function build(p){
+  const s=S[p.sign],b=B[p.blood],e=E[p.eto],el=s[2],key=`${p.sign}-${p.blood}-${p.eto}`,nm=p.name?`${p.name}さん`:"あなた";
+  const now=new Date(),M=ym(now),ws=weekStart(now),wk=`${ws.getFullYear()}-${ws.getMonth()+1}-${ws.getDate()}`;
+  const acts=[];for(let i=0;acts.length<3&&i<20;i++){const a=pick(ACTS,key+wk+i);if(!acts.includes(a))acts.push(a)}
+  return{p,s,b,e,el,key,nm,M,ws,wk,month:now.getMonth()+1,
+    char:[s[3],`${p.blood}型のあなたは、${b[0]}`,`干支は${e[1]}年。${e[2]}という一面も持っています。`,`${s[4]}と${b[1]}、そして${e[3]}をあわせ持つ${nm}は、${CLOSE[el+p.blood]}`],
+    base:[s[5],b[2],`${e[1]}年生まれの${nm}は、${e[3]}を活かすほど、まわりからの助けにも恵まれていきます。`],
+    luck:[["幸運の色",s[7]],["ラッキーナンバー",String(H(key+"n")%9+1)],["吉方位",ELUCK[el]],["守ってくれる干支",E[(p.eto+4)%12][1]]],
+    peak:H(key+"p"+YEAR)%12+1,year:[s[6],e[4],b[3]],
+    ev:EVENTS[H(key+M)%EVENTS.length],day:luckyDay(key+M+"d"),acts,
+    wcolor:pick(COLORS,key+wk+"c"),wday:pick(DAYS,key+wk+"d"),wfood:pick(FOODS,key+wk+"f")};
+}
+
+/* 合言葉 */
+function norm(s){return String(s||"").trim().toLowerCase().replace(/[ァ-ン]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/\s/g,"")}
+let owner=false,ownerAll=true;
+const GUEST=location.hash==="#kyaku";let guestOpen=false;
+const isOpen=()=>GUEST?guestOpen:owner?(ownerAll||guestOpen):st.get("ur-open")===ym(new Date());
+function tryKey(k){const M=ym(new Date()),v=KEYS[M];if(!v)return false;const n=norm(k);if(n&&(n===v[0]||n===norm(v[1]))){if(GUEST||owner)guestOpen=true;else st.set("ur-open",M);return true}return false}
+function lockBox(host,teasers){
+  const f=mk("div","frame lock c-today");
+  f.append(mk("h3",null,"開運の鍵で、続きをひらく"),mk("p","lead","今月と今週のくわしい鑑定を、ご用意しています"));
+  const TD=mk("details","fold");TD.style.setProperty("--c","#e8cf8e");const ts=mk("summary");ts.append(mk("span","more","鍵でひらく内容を見る"));TD.append(ts);
+  for(const[t,s,b]of teasers){const d=mk("div","tz");d.append(mk("b",null,t),mk("span",null,s));const bl=mk("p","blur",b);bl.setAttribute("aria-hidden","true");d.append(bl);TD.append(d)}
+  const tc=mk("button","close","とじる ▲");tc.dataset.close="";TD.append(tc);
+  const a=mk("a","buy","開運の鍵を受け取る(noteへ)");a.href=NOTE_URL;a.target="_blank";a.rel="noopener";f.append(a);f.append(TD);
+  const c=mk("div","code");c.append(mk("p",null,"開運の鍵をお持ちの方は、合言葉を入れてください"));
+  const row=mk("div","crow"),inp=mk("input","ipt");inp.placeholder="合言葉";inp.setAttribute("aria-label","合言葉");inp.autocomplete="off";
+  const btn=mk("button",null,"ひらく"),msg=mk("p","cmsg");msg.setAttribute("aria-live","polite");
+  btn.onclick=()=>{if(tryKey(inp.value)){renderAll()}else msg.textContent="合言葉がちがうようです。今月の合言葉をもう一度お確かめください。"};
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")btn.click()});
+  row.append(inp,btn);c.append(row,msg);f.append(c);
+  host.replaceChildren(f);decorate(host);
+}
+const luckGrid=(arr)=>{const g=mk("div","luck");for(const[k,v]of arr){const d=mk("div",null,k);d.append(mk("b",null,v));g.append(d)}return g};
+const paras=a=>a.map(t=>mk("p",null,t));
+
+/* 命の円盤 */
+function wheel(p){
+  const cx=160,cy=160,R1=150,R2=112,R3=72;let g=`<circle cx="${cx}" cy="${cy}" r="${R1}" fill="#15143c" stroke="#e8cf8e" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="${R2}" fill="#0d0f2e" stroke="#e8cf8e88" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="${R3}" fill="#221d55" stroke="#e8cf8e" stroke-width="1.2"/>`;
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2-Math.PI/2,a2=a+Math.PI/12;
+    g+=`<line x1="${cx+Math.cos(a)*R3}" y1="${cy+Math.sin(a)*R3}" x2="${cx+Math.cos(a)*R1}" y2="${cy+Math.sin(a)*R1}" stroke="#e8cf8e44" stroke-width="1"/>`;
+    const rs=(R1+R2)/2,xs=cx+Math.cos(a2)*rs,ys=cy+Math.sin(a2)*rs,on=i===p.sign;
+    if(on)g+=`<circle cx="${xs}" cy="${ys}" r="17" fill="#e8cf8e"/>`;
+    g+=`<text x="${xs}" y="${ys}" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="${on?"#1b1640":"#bfb6dc"}">${S[i][0].replace("座","")}</text>`;
+    const re=(R2+R3)/2,xe=cx+Math.cos(a2)*re,ye=cy+Math.sin(a2)*re,oe=i===p.eto;
+    if(oe)g+=`<circle cx="${xe}" cy="${ye}" r="14" fill="#e8cf8e"/>`;
+    g+=`<text x="${xe}" y="${ye}" text-anchor="middle" dominant-baseline="central" font-size="15" font-family="Zen Old Mincho,serif" font-weight="700" fill="${oe?"#1b1640":"#f1ecfa"}">${E[i][0]}</text>`}
+  g+=`<text x="${cx}" y="${cy-12}" text-anchor="middle" font-size="14" fill="#e8cf8e">血液型</text><text x="${cx}" y="${cy+20}" text-anchor="middle" font-size="34" fill="#f1ecfa" font-family="Zen Old Mincho,serif" font-weight="900">${p.blood}</text>`;
+  $("wheel").innerHTML=g;
+}
+
+/* ホーム */
+function renderHome(){
+  const p=st.get("ur-p");const onRes=view==="result"&&!!p;$("form").hidden=onRes;$("home-res").hidden=!onRes;$("famReg").hidden=onRes;renderFamReg();if(!onRes)return;
+  const r=build(p);
+  $("rTitle").textContent=`${r.s[0]} × ${p.blood}型 × ${r.e[1]}年`;
+  $("rWho").textContent=`${p.name?p.name+"さん":"あなた"}の鑑定書`;
+  wheel(p);
+  $("chips").replaceChildren(...[r.s[0],p.blood+"型",`${r.e[1]}年(${r.e[0]})`].map(t=>mk("span",null,t)));
+  $("sChar").textContent=`${r.s[4]}と${r.b[1]}を持つ人`;$("sBase").textContent=`幸運の色は${r.s[7]}、吉方位は${ELUCK[r.el]}`;$("sYear").textContent=`${YEAR}年、運気が高まるのは ${r.peak}月`;
+  $("rChar").replaceChildren(...paras(r.char));
+  $("rBase").replaceChildren(...paras(r.base),luckGrid(r.luck));
+  $("yTitle").textContent=`${YEAR}年の運勢`;
+  $("rYear").replaceChildren(...paras(r.year),mk("p","peak",`特に運気が高まるのは ${r.peak}月。この月に始めたことは、長く続く幸運になります。`),mk("p",null,"ひとりで頑張りすぎず、自分のための時間も大切にしましょう。"));
+  const open=isOpen();$("paid-home").hidden=!open;
+  if(!open){lockBox($("lock-home"),[["今月、あなたに起こる嬉しい出来事",`今月は「${r.ev[0]}」にまつわる、嬉しい出来事の暗示が出ています。`,"この続きには、出来事が起こる日にちと、そのときにしておくと良いことが書かれています。"],["今週のあなたの開運行動",`今週は、${r.wday}に運気の波が来ています。`,"この続きには、今週の開運行動3つと、ラッキーカラーと開運の曜日が書かれています。"],["毎日かわる「今日の開運」","毎日のおみくじ、守り本尊からのひと言、開運スタンプが届きます。","この続きには、今日の金運・恋愛運・仕事運・健康運の星と、明日のちょい見せが書かれています。"],["あなただけの吉日と、家族の今月の運勢","開運カレンダーに「あなただけの吉日」が、家族の運勢に「今月のテーマ」が加わります。","この続きには、今月特におすすめの日と、ご家族それぞれの幸運日が書かれています。"]])}
+  else{
+    $("lock-home").replaceChildren();
+    $("mTitle").textContent=`${r.month}月、あなたに起こる嬉しい出来事`;
+    const ev=mk("div","event");ev.append(mk("div","day",`${r.month}月${r.day}日ごろ`),mk("p",null,`テーマは「${r.ev[0]}」。${r.ev[1]}`),mk("p",null,`開運のひと工夫:${r.ev[2]}`));
+    $("rMonth").replaceChildren(ev);
+    const we=new Date(r.ws);we.setDate(we.getDate()+6);
+    $("wTitle").textContent=`今週の開運行動(${md(r.ws)}〜${md(we)})`;
+    $("sMonth").textContent=`${r.month}月${r.day}日ごろ、「${r.ev[0]}」に嬉しい出来事`;$("sWeek").textContent=`今週の開運の曜日は${r.wday}`;
+    $("rActs").replaceChildren(...r.acts.map(a=>mk("li",null,a)));
+    $("rWluck").replaceChildren(...luckGrid([["ラッキーカラー",r.wcolor],["開運の曜日",r.wday],["開運フード",r.wfood],["吉方位",ELUCK[r.el]]]).children);
+    $("rWend").textContent="できるものからひとつだけでも大丈夫です。その優しさを、今週は自分にも向けてみましょう。";
+  }  renderToday(p,open);renderCal(p,open);renderFam(open);
+}
+
+
+/* 開運カレンダー(日の干支: 2027-01-01 = 庚辰 を基準) */
+const STEM="甲乙丙丁戊己庚辛壬癸",BR="子丑寅卯辰巳午未申酉戌亥";
+function dayIdx(y,m,d){const days=Math.round((Date.UTC(y,m-1,d)-Date.UTC(2027,0,1))/864e5);return((16+days)%60+60)%60}
+const TRI=[[8,0,4],[11,3,7],[2,6,10],[5,9,1]],SIX=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+const goodBr=e=>{const g=TRI.find(t=>t.includes(e)),six=SIX.find(p=>p.includes(e));return[...new Set([...g,six[0]===e?six[1]:six[0]])]};
+function dayMarks(y,m,d){const i=dayIdx(y,m,d),b=i%12,out=[];
+  if(i===5)out.push(["tsu","己巳"]);else if(b===5)out.push(["mi","巳"]);
+  if(b===2)out.push(["tora","寅"]);
+  if(i===0)out.push(["kin","甲子"]);
+  return{i,b,out}}
+function renderCal(p,open){
+  {const n0=new Date(),gb0=goodBr(p.eto),dm=new Date(n0.getFullYear(),n0.getMonth()+1,0).getDate();let nx=0;for(let d=n0.getDate();d<=dm;d++){if(gb0.includes(dayIdx(n0.getFullYear(),n0.getMonth()+1,d)%12)){nx=d;break}}const t0=dayMarks(n0.getFullYear(),n0.getMonth()+1,n0.getDate()).out.map(x=>x[1]+"の日");$("sCal").textContent=open?(nx?`次のあなたの吉日は ${n0.getMonth()+1}月${nx}日`:"今月のあなたの吉日は終わりました"):(t0.length?`今日は${t0.join("・")}です`:"今月の吉日を確認できます")}
+  const n=new Date(),y=n.getFullYear(),m=n.getMonth()+1,first=new Date(y,m-1,1).getDay(),dim=new Date(y,m,0).getDate(),gb=goodBr(p.eto);
+  $("calTitle").textContent=`${m}月の開運カレンダー`;
+  $("calLegend").innerHTML=`<span><i class="m tora">寅</i>寅の日(金運)</span><span><i class="m mi">巳</i>巳の日(弁財天)</span><span><i class="m tsu">己巳</i>己巳の日(特別な金運日)</span><span><i class="m kin">甲子</i>甲子の日(始めごと)</span>${open?'<span><i class="m you">◎</i>あなたの吉日</span>':""}`;
+  const c=$("cal");c.replaceChildren(...["日","月","火","水","木","金","土"].map(w=>mk("div","h",w)));
+  for(let i=0;i<first;i++)c.append(mk("div","d e"));
+  const mine=[];
+  for(let d=1;d<=dim;d++){const k=dayMarks(y,m,d),cell=mk("div","d");if(d===n.getDate())cell.classList.add("today");else if(d<n.getDate())cell.classList.add("past");
+    cell.append(mk("span",null,String(d)));for(const[cl,t]of k.out)cell.append(mk("i","m "+cl,t));
+    const you=gb.includes(k.b);if(you){mine.push([d,k]);if(open)cell.append(mk("i","m you","◎"))}
+    c.append(cell)}
+  const more=$("calMore");more.replaceChildren();
+  if(!open){more.append(mk("p","note",`今月、あなたの干支(${E[p.eto][1]})と相性の良い「あなただけの吉日」は ${mine.length}日 あります。開運の鍵でカレンダーに◎が表示されます。`));return}
+  const up=mine.filter(([d])=>d>=n.getDate()),list=(up.length?up:mine).slice(0,3);
+  const TIPS={tora:"お財布の新調や、お金の整理に向いています。",mi:"弁財天さまにお参りすると、ご縁と金運に恵まれます。",tsu:"60日に一度の特別な日。お参りや財布の使い始めに最適です。",kin:"新しいことを始めると、長く続く幸運になります。"};
+  const ul=mk("ul","pick");
+  for(const[d,k]of list){const li=mk("li");const t=k.out[0];li.append(mk("b",null,`${m}月${d}日(${["日","月","火","水","木","金","土"][new Date(y,m-1,d).getDay()]})`),mk("div",null,t?`あなたの吉日と「${t[1]}の日」が重なる、とても良い日。${TIPS[t[0]]}`:pick(["人に会う約束や、家族との外出に向いています。","気になっていたことを始めるのに向いています。","お参りや、感謝を伝えるのに向いた日です。","身のまわりを整えると、良い知らせが届きやすい日です。"],p.sign+"-"+d)));ul.append(li)}
+  more.append(mk("p",null,"今月の、あなたに特におすすめの日"),ul);
+}
+
+
+/* 今日の開運(毎日かわる) */
+const HONZON=["千手観音菩薩","虚空蔵菩薩","虚空蔵菩薩","文殊菩薩","普賢菩薩","普賢菩薩","勢至菩薩","大日如来","大日如来","不動明王","阿弥陀如来","阿弥陀如来"];
+const HZMSG=["あなたが今日がんばったことを、ちゃんと見ていますよ。","焦らなくて大丈夫。良い流れは、もうすぐそこまで来ています。","今日は、人にかけたやさしい言葉が、あなたを守るお守りになります。","迷ったときは、心があたたかくなるほうを選んでください。","小さな「ありがとう」が、大きなご縁を連れてきます。","今日のあなたには、見えない追い風が吹いています。","自分をいたわる時間も、立派な開運の行いです。","昔からの願いを、今日もう一度心に思い浮かべてください。","あなたの笑顔に、救われている人がいます。","今日、手放したものの代わりに、もっと良いものが入ってきます。","ゆっくり深呼吸を。あなたはいつも守られています。","今日出会う人の中に、あなたを助けてくれる人がいます。","家族を想うその気持ちが、家じゅうの運を明るくしています。","身のまわりを整えると、心も運も軽くなります。","今日のひらめきは、大切にメモしておきましょう。","がんばってきたあなたに、ご褒美の時期が近づいています。","今日は、好きなものを少しだけ自分に許してあげてください。","言葉にした願いは、届きやすくなります。","人と比べず、あなたの歩幅で進めば大丈夫です。","今日一日、あなたが穏やかに過ごせるよう見守っています。"];
+const OMK=[["大吉",3],["中吉",5],["吉",6],["小吉",4],["末吉",2]];
+const OMKMSG={"大吉":"思い描いていたことが、驚くほどすんなり進む日。迷わず一歩をふみ出して。","中吉":"人とのご縁に恵まれる日。久しぶりの人に連絡すると、うれしい流れに。","吉":"穏やかで心地よい一日。いつもの習慣を丁寧にすると、運が積み重なります。","小吉":"小さな幸せに気づける日。季節の景色や味を楽しむと、運気が上向きます。","末吉":"ゆっくり上り調子の日。午後から夕方にかけて、良い知らせが届きそうです。"};
+const dkey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+function stars(seed,min=2){return min+H(seed)%(6-min)}
+const starTxt=n=>"★".repeat(n)+"☆".repeat(5-n);
+function renderToday(p,open){
+  const n=new Date(),k=dkey(n),key=`${p.sign}-${p.blood}-${p.eto}`,wd=["日","月","火","水","木","金","土"][n.getDay()];
+  const di=dayIdx(n.getFullYear(),n.getMonth()+1,n.getDate()),gb=goodBr(p.eto),mine=gb.includes(di%12);
+  const mk2=dayMarks(n.getFullYear(),n.getMonth()+1,n.getDate()).out.map(x=>x[1]+"の日").join("・");
+  $("tDate").textContent=`${n.getMonth()+1}月${n.getDate()}日(${wd}) ${STEM[di%10]}${BR[di%12]}の日${mk2?"・"+mk2:""}${mine?"・あなたの吉日":""}`;
+  const total=Math.min(5,stars(key+k+"t")+(mine?1:0)),b=$("tBody");b.replaceChildren();
+  const g=mk("div","stars"),big=mk("div","big","今日の総合運");big.append(mk("b",null,starTxt(total)));g.append(big);
+  const g2=mk("div","stars");if(open)for(const[lab,sd]of[["金運","m"],["恋愛運","l"],["仕事運","w"],["健康運","h"]]){const d=mk("div",null,lab);d.append(mk("b",null,starTxt(stars(key+k+sd))));g2.append(d)}
+  const D=mk("details","fold");D.style.setProperty("--c","#ffd27a");const sm=mk("summary");sm.append(mk("span","more","今日のくわしい運勢を見る"));D.append(sm,g2);
+  b.append(g);
+  if(!open){b.append(mk("p","note","開運の鍵で、毎日のおみくじと運勢の星が見られます。"));return}
+  // おみくじ
+  const om=mk("div","omk"),drawn=(st.get("ur-omk")||{})[k];
+  const result=()=>{let t=H(key+k+"o")%20,r="吉";for(const[nm,w]of OMK){if(t<w){r=nm;break}t-=w}return r};
+  const showSlip=()=>{const r=result(),sl=mk("div","slip");sl.append(mk("div","rk",r),mk("p",null,OMKMSG[r]),mk("p",null,`ラッキーアイテム:${pick(["手鏡","白いハンカチ","お守り","花の小物","金色のペン","鈴","緑茶","みかん"],key+k+"i")}`));om.replaceChildren(sl)};
+  if(drawn)showSlip();else{const bt=mk("button",null,"今日のおみくじを引く");bt.onclick=()=>{const o=st.get("ur-omk")||{};o[k]=1;st.set("ur-omk",o);showSlip()};om.append(bt)}
+  b.append(om);
+  const hz=mk("div","honzon");hz.append(mk("b",null,`守り本尊 ${HONZON[p.eto]}からの今日のひと言`),mk("p",null,pick(HZMSG,key+k+"z")));D.append(hz);
+  // スタンプ
+  const ymk=ym(n),sp=st.get("ur-stamp")||{},days=new Set(sp[ymk]||[]);days.add(n.getDate());sp[ymk]=[...days];st.set("ur-stamp",sp);
+  const dim=new Date(n.getFullYear(),n.getMonth()+1,0).getDate(),grid=mk("div","stamp");
+  for(let d=1;d<=dim;d++){const c=mk("span",days.has(d)?"on":"",String(d));grid.append(c)}
+  const cnt=days.size,goal=[7,15,21].find(x=>x>cnt);
+  D.append(mk("p",null,`今月の開運スタンプ ${cnt}個`),grid);
+  const SP={7:"7個達成。あなたの運の土台がしっかり整いました。今月はこの調子で大丈夫です。",15:"15個達成。守り本尊さまのご加護がいっそう強まっています。願いごとを一つ、心の中で唱えてみてください。",21:"21個達成。毎日のつみ重ねが、大きな幸運の器になりました。来月はさらに良い流れが待っています。"};
+  const got=[21,15,7].find(x=>cnt>=x);
+  if(got)D.append(mk("p","peak",SP[got]));
+  if(goal)D.append(mk("p","small",`あと${goal-cnt}個で、特別なメッセージが届きます。`));
+  const cb=mk("button","close","とじる ▲");cb.dataset.close="";D.append(cb);b.append(D);
+  // 明日のちょい見せ
+  const t=new Date(n);t.setDate(t.getDate()+1);const tdi=dayIdx(t.getFullYear(),t.getMonth()+1,t.getDate()),tm=dayMarks(t.getFullYear(),t.getMonth()+1,t.getDate()).out.map(x=>x[1]+"の日"),tmine=gb.includes(tdi%12);
+  const ts=Math.min(5,stars(key+dkey(t)+"t")+(tmine?1:0));
+  b.append(mk("p","tmr",tmine||tm.length?`明日は${tm.length?tm.join("・")+(tmine?"、しかも":""):""}${tmine?"あなたの吉日":""}です。明日もぜひ開いてみてください。`:ts>=4?"明日は総合運が高まる日。明日もぜひ開いてみてください。":"明日は、どんなひと言が届くでしょう。明日もぜひ開いてみてください。"));
+}
+/* 家族の運勢 */
+const FREL=["夫","妻","娘","息子","孫","父","母","その他"];let frel=0,fb="";
+const famName=f=>f.name?`${f.name}さん`:(FREL[f.rel]==="その他"?"ご家族":FREL[f.rel]+"さん");const famRel=f=>f.name&&FREL[f.rel]!=="その他"?`(${FREL[f.rel]})`:"";
+function renderFam(open){
+  const L=st.get("ur-fam")||[],box=$("famList");box.replaceChildren();
+  $("sFam").textContent=L.length?`登録したご家族 ${L.length}人の今月の運勢`:"ご家族を登録すると運勢が見られます";
+  if(!L.length){box.append(mk("p",null,"ご家族を登録すると、それぞれの性格と今月の運勢がここに表示されます。"));const b=mk("button","go","ホームで家族を登録する");b.dataset.goto="home";box.append(b);return}
+  L.forEach(f=>{const r=build({...f,name:""}),c=mk("div","fm");
+    c.append(mk("h4",null,famName(f)+famRel(f)),mk("p","who",`${r.s[0]}・${f.blood}型・${r.e[1]}年`),mk("p",null,r.s[3].split("。")[0]+"。"));
+    if(open){c.append(mk("p",null,`今月のテーマは「${r.ev[0]}」。${r.ev[1].split("。")[0]}。`),mk("p","lk",`幸運日 ${r.month}月${r.day}日ごろ ・ ラッキーカラー ${r.wcolor}`))}
+    else c.append(mk("p","lk","今月の運勢は、開運の鍵でひらきます"));
+    box.append(c)});
+}
+function renderFamReg(){
+  const L=st.get("ur-fam")||[],box=$("famRegList");box.replaceChildren();
+  $("sFamReg").textContent=L.length?`${L.map(f=>famName(f)).join("・")}を登録しています`:"まだ登録していません";
+  L.forEach((f,ix)=>{const r=build({...f,name:""}),row=mk("div","fr");row.append(mk("b",null,famName(f)+famRel(f)),mk("span",null,`${f.y}年${f.m}月${f.d}日・${f.blood}型(${r.s[0]}・${r.e[1]}年)`));
+    const del=mk("button",null,"削除");del.onclick=()=>{L.splice(ix,1);st.set("ur-fam",L);renderAll()};row.append(del);box.append(row)});
+  $("fgo").disabled=!(L.length<6&&$("fy").value&&$("fmn").value&&$("fd").value&&fb);
+  $("fgo").textContent=L.length>=6?"登録は6人までです":"家族を登録する";
+}
+/* 金運・恋愛運・仕事運 */
+function renderCat(k){
+  const v=$("v-"+k),c=CAT[k],p=st.get("ur-p");v.replaceChildren();
+  const bk=mk("button","back","‹ 運勢の一覧へ");bk.dataset.goto="fortune";v.append(bk);
+  const art=mk("div");art.innerHTML=ART[k]();v.append(art.firstElementChild);
+  if(!p){const f=mk("div","frame need");f.append(mk("h2","ttl","まずはホームで鑑定を"),mk("p",null,`生年月日と血液型を入れると、あなたの${c.name}がわかります。`));const b=mk("button","go","ホームへ");b.dataset.goto="home";f.append(b);v.append(f);decorate(v);return}
+  const r=build(p),seed=r.key+k;
+  const f=mk("div","frame sec c-"+k);f.append(mk("h3",null,`${YEAR}年の${c.name}`),mk("p","lead1",`${c.name}が高まるのは ${H(seed+YEAR)%12+1}月`));
+  const lines=[c.el[r.el],c.bl[p.blood],`${r.e[1]}年生まれの${r.nm}は、${r.e[3]}が${c.name}の追い風になります。`];if(c.note)lines.push(c.note);
+  const FD=mk("details","fold"),fs=mk("summary");fs.append(mk("span","more","くわしく読む"));const fc=mk("button","close","とじる ▲");fc.dataset.close="";FD.append(fs,...paras(lines),luckGrid([["お守りアイテム",pick(c.lk,seed+"lk")],["幸運の色",r.s[7]]]),fc);f.append(FD);
+  v.append(f);
+  const lock=mk("div");v.append(lock);
+  const mtext=pick(c.mo,seed+r.M),day=luckyDay(seed+r.M);
+  if(!isOpen()){lockBox(lock,[[`今月の${c.name}`,`今月の${c.name}は、${day>=20?"月の後半":day>=10?"月の半ば":"月の前半"}に大きな波が来ています。`,"この続きには、起こる出来事の内容と、幸運日、今月のお守りアイテムが書かれています。"]])}
+  else{const g=mk("div","frame sec paidc c-"+k);g.append(mk("h3",null,`${r.month}月の${c.name}`),mk("p","lead1",`${r.month}月${day}日ごろに、うれしい流れ`));const ev=mk("div","event");ev.append(mk("div","day",`${r.month}月${day}日ごろ`),mk("p",null,mtext),mk("p",null,`今月のお守りアイテムは「${pick(c.lk,seed+r.M+"i")}」。身近に置いておくと、良い流れを引き寄せます。`));const GD=mk("details","fold"),gs=mk("summary");gs.append(mk("span","more","くわしく読む"));const gc=mk("button","close","とじる ▲");gc.dataset.close="";GD.append(gs,ev,gc);g.append(GD);v.append(g)}
+  decorate(v);
+}
+
+/* ===== 各ページの扉絵(夜空のイラスト) ===== */
+function rng(seed){let x=seed>>>0||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return(x>>>0)/4294967296}}
+function sky(id,seed,hueA,hueB){const r=rng(seed);let st="";
+  for(let i=0;i<140;i++){const x=r()*600,y=r()*420,s=r()<.9?r()*1.2+.3:r()*1.8+1.2;st+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(2)}" fill="${r()<.25?"#f3e3b6":"#ffffff"}" opacity="${(.4+r()*.6).toFixed(2)}"/>`}
+  return `<defs>
+  <radialGradient id="${id}bg" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="${hueA}"/><stop offset=".55" stop-color="#1a1448"/><stop offset="1" stop-color="#0b0922"/></radialGradient>
+  <filter id="${id}bl" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1200" height="1200"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="${id}bs" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1200" height="1200"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="${id}gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="${id}gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".5" stop-color="#e8cf8e"/><stop offset="1" stop-color="#b88a3e"/></linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#${id}bg)"/>
+  <path d="M-40 120 C 150 60, 380 260, 660 140" stroke="${hueB}" stroke-width="110" fill="none" opacity=".4" filter="url(#${id}bl)"/>
+  <path d="M-40 130 C 160 80, 380 240, 660 150" stroke="#c9b8ff" stroke-width="26" fill="none" opacity=".18" filter="url(#${id}bl)"/>
+  ${st}`}
+function clouds(id,y,col){return [[-20,y,90],[70,y+18,70],[150,y+30,55],[470,y+10,80],[560,y-8,95],[400,y+34,55]].map(([x,yy,r])=>`<circle cx="${x}" cy="${yy}" r="${r}" fill="${col}" opacity=".55" filter="url(#${id}bl)"/>`).join("")}
+function frame(id){const st=(x,y)=>`<path transform="translate(${x} ${y})" d="M0-13L3-3 13 0 3 3 0 13-3 3-13 0-3-3z" fill="url(#${id}gold)"/>`;
+  return `<rect x="16" y="16" width="568" height="568" rx="14" fill="none" stroke="#e8cf8e" stroke-width="1.4" opacity=".85"/><rect x="24" y="24" width="552" height="552" rx="10" fill="none" stroke="#e8cf8e" stroke-width=".8" opacity=".45"/>${st(24,24)}${st(576,24)}${st(24,576)}${st(576,576)}`}
+function title(id,t){return `<rect x="0" y="440" width="600" height="160" fill="url(#${id}fade)"/><defs><linearGradient id="${id}fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0922" stop-opacity="0"/><stop offset=".55" stop-color="#0b0922" stop-opacity=".88"/></linearGradient></defs><text x="300" y="530" text-anchor="middle" font-family="Zen Old Mincho,serif" font-weight="900" font-size="84" letter-spacing="10" fill="url(#${id}gold)" filter="url(#${id}gl)">${t}</text>`}
+const star4=(x,y,s,fill,o=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-20L3-3 20 0 3 3 0 20-3 3-20 0-3-3z" fill="${fill}" opacity="${o}"/>`;
+function artLove(){const id="lv";
+  const crystal=(x,y,w,h,rot,d)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0 ${-h} L${w} ${-h*.62} L${w*.8} 0 L${-w*.8} 0 L${-w} ${-h*.62}Z" fill="url(#lvc${d})"/><path d="M0 ${-h} L${w*.15} ${-h*.5} L0 0 L${-w*.35} ${-h*.55}Z" fill="#fff" opacity=".28"/><path d="M0 ${-h} L${w} ${-h*.62} L${w*.15} ${-h*.5}Z" fill="#fff" opacity=".35"/></g>`;
+  const fl=[[190,372],[205,352],[178,350],[410,360],[425,340],[440,365],[395,342],[220,382]].map(([x,y])=>`<g fill="#fff4f6"><circle cx="${x}" cy="${y}" r="4"/><circle cx="${x+5}" cy="${y-3}" r="3"/><circle cx="${x-4}" cy="${y-4}" r="3"/></g>`).join("");
+  return `<svg viewBox="0 0 600 600" class="cimg" role="img" aria-label="恋愛運">${sky(id,11,"#4a3590","#9a7ad8")}
+  <defs><linearGradient id="lvc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3ee"/><stop offset=".6" stop-color="#f2a9c4"/><stop offset="1" stop-color="#b96a9a"/></linearGradient><linearGradient id="lvc2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2e3"/><stop offset="1" stop-color="#a85a8c"/></linearGradient><radialGradient id="lvglow"><stop offset="0" stop-color="#ffc4dc" stop-opacity=".9"/><stop offset="1" stop-color="#ffc4dc" stop-opacity="0"/></radialGradient></defs>
+  <path d="M120 70a40 40 0 1 0 40 62a34 34 0 1 1-40-62z" fill="#f6e3b0" filter="url(#lvgl)"/>
+  <g stroke="#f3e3b6" stroke-width="1.2" fill="none" opacity=".8" stroke-dasharray="2 5"><path d="M430 150 C 400 100, 470 80, 470 125 C 470 80, 540 100, 510 150 L470 200Z"/></g>
+  ${star4(430,150,.5,"#fff4cf")}${star4(470,125,.7,"#fff4cf")}${star4(510,150,.5,"#fff4cf")}${star4(470,200,.6,"#fff4cf")}
+  <path d="M0 330 L80 280 L150 310 L230 270 L300 300 L380 262 L470 300 L540 275 L600 300 V380 H0Z" fill="#231b4d" opacity=".9"/>
+  <rect x="0" y="360" width="600" height="90" fill="#1a1846"/>
+  <g opacity=".5"><rect x="250" y="380" width="100" height="3" fill="#ffc4dc"/><rect x="230" y="395" width="140" height="2" fill="#ffc4dc"/><rect x="265" y="410" width="70" height="2" fill="#ffc4dc"/></g>
+  <circle cx="300" cy="300" r="140" fill="url(#lvglow)" opacity=".55"/>
+  <path d="M140 400 Q300 330 460 400 L470 440 H130Z" fill="#141233"/>
+  ${crystal(250,385,34,120,-14,2)}${crystal(360,385,30,105,16,2)}${crystal(300,390,46,190,0,1)}${crystal(220,392,20,60,-30,1)}${crystal(385,392,22,62,28,1)}
+  ${fl}
+  ${[[200,420,-20],[400,418,25],[330,428,10]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="12" ry="6" transform="rotate(${r} ${x} ${y})" fill="#f4bfd3" opacity=".85"/>`).join("")}
+  ${star4(300,215,.9,"#fff",.95)}
+  ${title(id,"恋愛運")}${frame(id)}</svg>`}
+function artMoney(){const id="mn";
+  const coin=(x,y,r)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="url(#mngold)" stroke="#8a6526" stroke-width="2"/><circle r="${r*.78}" fill="none" stroke="#a87a32" stroke-width="1.5"/><rect x="${-r*.22}" y="${-r*.22}" width="${r*.44}" height="${r*.44}" fill="#3a2a12"/></g>`;
+  return `<svg viewBox="0 0 600 600" class="cimg" role="img" aria-label="金運">${sky(id,23,"#3f3288","#8f74d4")}
+  <circle cx="300" cy="190" r="120" fill="none" stroke="#e8cf8e" stroke-width="1" stroke-dasharray="2 6" opacity=".7"/>
+  <circle cx="300" cy="190" r="170" fill="none" stroke="#e8cf8e" stroke-width=".8" opacity=".35"/>
+  <path d="M130 120a26 26 0 1 0 24 40a22 22 0 1 1-24-40z" fill="#f6e3b0" opacity=".85"/><path d="M470 120a26 26 0 1 1-24 40a22 22 0 1 0 24-40z" fill="#f6e3b0" opacity=".85"/>
+  <g filter="url(#mngl)"><path d="M300 60 L312 178 L420 190 L312 202 L300 330 L288 202 L180 190 L288 178Z" fill="url(#mngold)"/><path d="M300 130 L330 160 L360 190 L330 220 L300 250 L270 220 L240 190 L270 160Z" fill="#fff6d6" opacity=".55"/></g>
+  <rect x="296" y="230" width="8" height="120" fill="#ffe9a8" opacity=".5" filter="url(#mnbs)"/>
+  ${clouds(id,330,"#6a55b8")}
+  <rect x="0" y="380" width="600" height="80" fill="#121138"/>
+  ${[0,1,2,3,4].map(i=>`<ellipse cx="300" cy="${400+i*9}" rx="${170-i*22}" ry="3" fill="#e8cf8e" opacity="${.35-i*.06}"/>`).join("")}
+  <ellipse cx="300" cy="350" rx="150" ry="26" fill="#b88a3e"/>
+  ${coin(250,340,34)}${coin(330,334,38)}${coin(292,322,36)}${coin(360,350,28)}
+  <path d="M150 350 Q160 420 300 425 Q440 420 450 350Z" fill="url(#mngold)" stroke="#8a6526" stroke-width="2"/>
+  <ellipse cx="300" cy="350" rx="150" ry="26" fill="none" stroke="#fff1c4" stroke-width="2"/>
+  <g fill="none" stroke="#8a6526" stroke-width="2"><path d="M300 408 C 285 390, 285 375, 300 365 C 315 375, 315 390, 300 408Z"/><path d="M300 408 C 270 400, 262 385, 270 375 C 285 382, 293 395, 300 408"/><path d="M300 408 C 330 400, 338 385, 330 375 C 315 382, 307 395, 300 408"/></g>
+  ${[[120,300],[480,290],[90,220],[520,230],[200,260],[410,255]].map(([x,y])=>star4(x,y,.35,"#fff1c4",.9)).join("")}
+  ${title(id,"金運")}${frame(id)}</svg>`}
+function artWork(){const id="wk";const r=rng(57);let dust="";
+  const P=t=>{const x=40+t*360+Math.sin(t*9)*70*(1-t)+t*t*120,y=440-t*250-Math.cos(t*7)*18*(1-t);return[x,y]};
+  for(let i=0;i<220;i++){const t=r();const[x,y]=P(t);dust+=`<circle cx="${(x+(r()-.5)*26*(1-t)).toFixed(1)}" cy="${(y+(r()-.5)*14*(1-t)).toFixed(1)}" r="${(r()*2.4*(1-t*.7)+.4).toFixed(2)}" fill="#ffe9a8" opacity="${(.5+r()*.5).toFixed(2)}"/>`}
+  let path="M"+P(0).join(" ");for(let i=1;i<=40;i++)path+=" L"+P(i/40).map(v=>v.toFixed(1)).join(" ");
+  return `<svg viewBox="0 0 600 600" class="cimg" role="img" aria-label="仕事運">${sky(id,41,"#3b3184","#8a70cc")}
+  <path d="M0 250 L60 215 L120 235 L190 200 L250 230 L330 205 L400 228 L470 196 L540 222 L600 205 V300 H0Z" fill="#1d1a4a" opacity=".85"/>
+  ${clouds(id,270,"#4b3f96")}${clouds(id,350,"#3b3384")}
+  <path d="M0 330 L70 300 L130 320 L200 290 L260 318 L330 296 L410 322 L470 298 L540 320 L600 300 V600 H0Z" fill="#151337" opacity=".9"/>
+  ${clouds(id,420,"#2f2a70")}
+  <path d="${path}" stroke="#ffe39a" stroke-width="10" fill="none" opacity=".35" filter="url(#wkbs)" stroke-linecap="round"/>
+  <path d="${path}" stroke="#fff1c4" stroke-width="2.5" fill="none" opacity=".85" stroke-linecap="round"/>
+  ${dust}
+  <circle cx="${P(1)[0]}" cy="${P(1)[1]}" r="40" fill="#fff1c4" opacity=".35" filter="url(#wkbl)"/>
+  <g filter="url(#wkgl)">${star4(P(1)[0],P(1)[1],2.4,"url(#wkgold)")}${star4(P(1)[0],P(1)[1],1.2,"#fff")}</g>
+  <path d="M120 90a30 30 0 1 0 28 46a25 25 0 1 1-28-46z" fill="#f6e3b0" opacity=".8"/>
+  ${[[140,380],[260,350],[200,300],[330,300]].map(([x,y])=>star4(x,y,.4,"#fff1c4")).join("")}
+  ${title(id,"仕事運")}${frame(id)}</svg>`}
+const ART={money:artMoney,love:artLove,work:artWork};
+
+function renderFortune(){const p=st.get("ur-p"),box=$("flist");box.replaceChildren();
+  for(const[k,sub]of[["money","臨時のお金・お財布の運"],["love","パートナーとの絆・ご縁"],["work","お仕事・家事・地域のお役目"]]){
+    const c=CAT[k],b=mk("button","fl c-"+k);b.dataset.goto=k;const t=document.createElement("div");t.innerHTML=ART[k]().replace(/(id="|#)(lv|mn|wk)/g,"$1t$2");
+    const tx=mk("div");tx.append(mk("b",null,c.name),mk("span",null,p?`${c.name}が高まるのは ${H(`${p.sign}-${p.blood}-${p.eto}`+k+YEAR)%12+1}月 ・ ${sub}`:sub));
+    b.append(t.firstElementChild,tx,mk("i",null,"›"));box.append(b)}}
+/* 相性 */
+let pb="",prel=0;
+function score(a,b){
+  const ea=S[a.sign][2],eb=S[b.sign][2],good={"火":"風","風":"火","地":"水","水":"地"};
+  const es=ea===eb?30:good[ea]===eb?28:((ea==="火"&&eb==="地")||(ea==="地"&&eb==="火")||(ea==="風"&&eb==="水")||(ea==="水"&&eb==="風"))?18:15;
+  const bp=[a.blood,b.blood].sort().join("-"),BS={"A-A":20,"B-B":20,"O-O":20,"AB-AB":20,"A-O":22,"B-O":20,"AB-B":21,"A-AB":19,"A-B":16,"AB-O":17};
+  const tri=x=>[[8,0,4],[11,3,7],[2,6,10],[5,9,1]].findIndex(g=>g.includes(x)),six=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+  let rel,ets;
+  if(a.eto===b.eto){rel="同じ干支同士で、大切にしているものが似ています。言わなくても分かり合える場面が多いでしょう。";ets=20}
+  else if(tri(a.eto)===tri(b.eto)){rel="干支は「三合」という、とても縁の深い組み合わせです。一緒にいるだけで、お互いの運を高め合えます。";ets=25}
+  else if(six.some(([x,y])=>(x===a.eto&&y===b.eto)||(y===a.eto&&x===b.eto))){rel="干支は「支合」という、手を取り合う良い組み合わせです。困ったときほど、心強い支えになります。";ets=24}
+  else if((a.eto-b.eto+12)%12===6){rel="干支は向かい合う位置にあります。良い刺激を与え合いながら、ともに成長できる関係です。";ets=12}
+  else{rel="干支はほどよい距離感。無理なく穏やかに付き合っていける関係です。";ets=17}
+  const et=ea===eb?`ふたりとも「${ea}」の星座。言葉にしなくても通じ合える、安心感のある関係です。`:good[ea]===eb?`「${ea}」と「${eb}」の星座は、お互いを高め合う組み合わせ。一緒にいるほど、ふたりとも元気になれます。`:`「${ea}」と「${eb}」の星座。持っている性質がちがうからこそ、足りないところを補い合える関係です。`;
+  return{n:Math.min(99,22+es+(BS[bp]||18)+ets),txt:[et,rel]};
+}
+function renderFamPick(){const L=st.get("ur-fam")||[],q=st.get("ur-q");$("famPickBox").hidden=!L.length;
+  $("famPick").replaceChildren(...L.map((f,ix)=>{const b=mk("button",null,`${famName(f)}(${S[f.sign][0]}・${f.blood}型)`);b.setAttribute("aria-pressed",!!(q&&q.fam===ix&&q.y===f.y&&q.m===f.m&&q.d===f.d));
+    b.onclick=()=>{const rel=(FREL[f.rel]==="夫"||FREL[f.rel]==="妻")?0:1;st.set("ur-q",{y:f.y,m:f.m,d:f.d,blood:f.blood,rel,sign:f.sign,eto:f.eto,fam:ix});setPartnerForm();renderMatch();$("mres").scrollIntoView({behavior:"smooth"})};return b}))}
+function setPartnerForm(){const q=st.get("ur-q");if(!q)return;$("py").value=q.y;fillDays("py","pm","pd");$("pm").value=q.m;fillDays("py","pm","pd");$("pd").value=q.d;pb=q.blood;prel=q.rel||0;for(const x of $("pbt").children)x.setAttribute("aria-pressed",x.dataset.b===pb);for(const x of $("prel").children)x.setAttribute("aria-pressed",+x.dataset.r===prel);pcheck()}
+function renderMatch(){renderFamPick();
+  const p=st.get("ur-p");document.querySelector("#v-match [data-need]").hidden=!!p;document.querySelector("#v-match [data-has]").hidden=!p;
+  const q=st.get("ur-q");if(!p||!q){$("mres").hidden=true;return}
+  const r=score(p,q),key=`${p.sign}${p.blood}${p.eto}-${q.sign}${q.blood}${q.eto}`;
+  $("mres").hidden=false;
+  $("mScore").innerHTML="";$("mScore").append(document.createTextNode(String(r.n)),mk("small",null,"点"));
+  $("mTier").textContent=r.n>=92?"運命で結ばれたふたり":r.n>=82?"支え合える最高のパートナー":"違いを楽しめる、学び合いのふたり";
+  const qn=(q.fam!=null&&(st.get("ur-fam")||[])[q.fam])?famName((st.get("ur-fam")||[])[q.fam]):"お相手";$("mWho").textContent=`あなた(${S[p.sign][0]}・${p.blood}型・${E[p.eto][1]}年) × ${qn}(${S[q.sign][0]}・${q.blood}型・${E[q.eto][1]}年)`;
+  $("mText").replaceChildren(...paras([...r.txt,RELS[q.rel][1]]));
+  const M=ym(new Date()),day=luckyDay(key+M);
+  if(!isOpen()){$("paid-match").hidden=true;lockBox($("lock-match"),[["ふたりの開運アクション","今月のふたりには、絆を深める特別な日があります。","この続きには、ふたりの幸運日と、一緒にすると良い開運アクション3つが書かれています。"]])}
+  else{$("lock-match").replaceChildren();$("paid-match").hidden=false;
+    const acts=[];for(let i=0;acts.length<3&&i<20;i++){const a=pick(PAIR_ACTS,key+M+i);if(!acts.includes(a))acts.push(a)}
+    const ol=mk("ol","acts");ol.append(...acts.map(a=>mk("li",null,a)));
+    $("mPaid").replaceChildren(mk("div","event"),ol);$("mPaid").firstChild.append(mk("div","day",`ふたりの幸運日 ${new Date().getMonth()+1}月${day}日`))}
+  decorate($("v-match"));
+}
+
+/* 画面切り替え */
+let view="home";
+function show(v){view=v;if(v==="home")prefill();for(const k of["home","match","fortune","money","love","work"])$("v-"+k).hidden=k!==(v==="result"?"home":v);const nv=["money","love","work"].includes(v)?"fortune":v;for(const b of document.querySelectorAll("nav button"))if(b.dataset.goto===nv)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");renderAll();window.scrollTo(0,0)}
+function renderAll(){renderHome();renderMatch();if(view==="fortune")renderFortune();for(const k of["money","love","work"])if(view===k)renderCat(k)}
+document.addEventListener("click",e=>{const c=e.target.closest("[data-close]");if(c){const d=c.closest("details");d.open=false;d.closest(".frame").scrollIntoView({block:"nearest",behavior:"smooth"});return}const b=e.target.closest("[data-goto]");if(b)show(b.dataset.goto)});
+
+/* 入力 */
+const now=new Date();
+const yearOpts=`<option value="">年</option>`+Array.from({length:90},(_,i)=>now.getFullYear()-10-i).map(y=>`<option value="${y}">${y}年</option>`).join("");
+const monOpts=`<option value="">月</option>`+Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}月</option>`).join("");
+function fillDays(ys,ms,ds){const y=+$(ys).value||2000,m=+$(ms).value||1,cur=$(ds).value,n=new Date(y,m,0).getDate();$(ds).innerHTML=`<option value="">日</option>`+Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}日</option>`).join("");if(cur&&+cur<=n)$(ds).value=cur}
+for(const[y,m,d]of[["by","bm","bdd"],["py","pm","pd"]]){$(y).innerHTML=yearOpts;$(m).innerHTML=monOpts;fillDays(y,m,d)}
+const bloodBtns=id=>{$(id).innerHTML=["A","B","O","AB"].map(b=>`<button aria-pressed="false" data-b="${b}">${b}型</button>`).join("")};
+bloodBtns("bt");bloodBtns("pbt");
+$("prel").innerHTML=RELS.map((r,i)=>`<button aria-pressed="${i===0}" data-r="${i}">${r[0]}</button>`).join("");
+let blood="";
+const check=()=>{$("go").disabled=!($("by").value&&$("bm").value&&$("bdd").value&&blood)};
+const pcheck=()=>{$("pgo").disabled=!($("py").value&&$("pm").value&&$("pd").value&&pb)};
+$("by").onchange=$("bm").onchange=()=>{fillDays("by","bm","bdd");check()};$("bdd").onchange=check;
+$("py").onchange=$("pm").onchange=()=>{fillDays("py","pm","pd");pcheck()};$("pd").onchange=pcheck;
+$("bt").onclick=e=>{const b=e.target.closest("button");if(!b)return;blood=b.dataset.b;for(const x of $("bt").children)x.setAttribute("aria-pressed",x===b);check()};
+$("pbt").onclick=e=>{const b=e.target.closest("button");if(!b)return;pb=b.dataset.b;for(const x of $("pbt").children)x.setAttribute("aria-pressed",x===b);pcheck()};
+$("prel").onclick=e=>{const b=e.target.closest("button");if(!b)return;prel=+b.dataset.r;for(const x of $("prel").children)x.setAttribute("aria-pressed",x===b)};
+$("go").onclick=()=>{const y=+$("by").value,m=+$("bm").value,d=+$("bdd").value;st.set("ur-p",{y,m,d,blood,name:$("nm").value.trim().slice(0,12),sign:signOf(m,d),eto:etoOf(y)});show("result")};
+$("pgo").onclick=()=>{const y=+$("py").value,m=+$("pm").value,d=+$("pd").value;st.set("ur-q",{y,m,d,blood:pb,rel:prel,sign:signOf(m,d),eto:etoOf(y)});renderMatch();$("mres").scrollIntoView({behavior:"smooth"})};
+function prefill(){const p=st.get("ur-p");if(!p)return;$("by").value=p.y;fillDays("by","bm","bdd");$("bm").value=p.m;fillDays("by","bm","bdd");$("bdd").value=p.d;blood=p.blood;$("nm").value=p.name||"";for(const x of $("bt").children)x.setAttribute("aria-pressed",x.dataset.b===blood);check()}
+$("redo").onclick=()=>show("home");
+setPartnerForm();
+
+$("fy").innerHTML=`<option value="">年</option>`+Array.from({length:100},(_,i)=>now.getFullYear()-i).map(y=>`<option value="${y}">${y}年</option>`).join("");$("fmn").innerHTML=monOpts;fillDays("fy","fmn","fd");
+bloodBtns("fbt");$("frel").innerHTML=FREL.map((r,i)=>`<button aria-pressed="${i===0}" data-r="${i}">${r}</button>`).join("");
+const fchk=()=>renderFamReg();
+$("fy").onchange=$("fmn").onchange=()=>{fillDays("fy","fmn","fd");fchk()};$("fd").onchange=fchk;
+$("fbt").onclick=e=>{const b=e.target.closest("button");if(!b)return;fb=b.dataset.b;for(const x of $("fbt").children)x.setAttribute("aria-pressed",x===b);fchk()};
+$("frel").onclick=e=>{const b=e.target.closest("button");if(!b)return;frel=+b.dataset.r;for(const x of $("frel").children)x.setAttribute("aria-pressed",x===b)};
+$("fgo").onclick=()=>{const L=st.get("ur-fam")||[];if(L.length>=6)return;const y=+$("fy").value,m=+$("fmn").value,d=+$("fd").value;L.push({y,m,d,blood:fb,rel:frel,name:$("fnm").value.trim().slice(0,10),sign:signOf(m,d),eto:etoOf(y)});$("fnm").value="";st.set("ur-fam",L);$("fy").value="";$("fmn").value="";fillDays("fy","fmn","fd");$("fd").value="";fb="";for(const x of $("fbt").children)x.setAttribute("aria-pressed","false");renderAll()};
+document.addEventListener("click",e=>{const a=e.target.closest("[data-jump]");if(!a)return;e.preventDefault();$(a.dataset.jump).scrollIntoView({behavior:"smooth"})});
+/* 購入後のリンク(#合言葉)で自動的にひらく */
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));
+  if(h==="reset"){try{localStorage.removeItem("ur-open")}catch(e){}guestOpen=false;const r=$("resetBar");r.hidden=false;setTimeout(()=>r.hidden=true,6000);location.hash="";renderAll();return}
+  if(h&&h!=="kyaku"&&tryKey(h))renderAll()}
+fromHash();window.addEventListener("hashchange",fromHash);
+if(GUEST)$("guestBar").hidden=false;
+decorate();show(st.get("ur-p")?"result":"home");
+(async()=>{try{const u=await claude.use("user");owner=!!(u&&await u.isOwner())}catch(e){owner=false}
+  if(!owner||GUEST)return;
+  const bar=$("ownerBar");bar.hidden=false;
+  const sync=()=>{$("ownerMsg").textContent=ownerAll?"作成者のため、有料部分をすべて表示しています":"お客さまと同じ表示(鍵がかかった状態)です";$("ownerBtn").textContent=ownerAll?"お客さまの表示を見る":"有料部分を表示する"};
+  $("ownerBtn").onclick=()=>{ownerAll=!ownerAll;guestOpen=false;sync();renderAll()};sync();renderAll()})();
+}
+</script>
+</body>
+</html>
